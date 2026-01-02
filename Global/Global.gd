@@ -1,0 +1,71 @@
+extends Node
+
+
+const CARD_WIDTH = 25
+const CARD_HEIGHT = 36
+
+
+
+const VALUES = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A']
+const SUITS = ['S', 'H', 'C', 'D']
+
+const CARD_VALUES = {
+	"2": 2,
+	"3": 3,
+	"4": 4,
+	"5": 5,
+	"6": 6,
+	"7": 7,
+	"8": 8,
+	"9": 9,
+	"10": 10,
+	"J": 11,
+	"Q": 12,
+	"K": 13,
+	"A": 14
+}
+
+enum Players {Player, Opponent}
+enum DeckColor {Black, Pink}
+
+var card_positions = {
+	Players.Player: Vector2(160, 120),
+	Players.Opponent: Vector2(160, 50)
+}
+
+func determine_card_region_x(value: String):
+	var region_x: int
+	if not value:
+		return
+	match value:
+		"A":   region_x = 0
+		"2":   region_x = 25
+		"3":   region_x = 50
+		"4":   region_x = 75
+		"5":   region_x = 100
+		"6":   region_x = 125
+		"7":   region_x = 150
+		"8":   region_x = 175
+		"9":   region_x = 200
+		"10":  region_x = 225
+		"J":   region_x = 250
+		"Q":   region_x = 275
+		"K":   region_x = 300
+	
+	return region_x
+	
+func determine_card_region_y(suit: String):
+	var region_y: int
+	if not suit:
+		return
+	match suit:
+		"C":
+			region_y = 0
+		"D":
+			region_y = 36
+		"S":
+			region_y = 72
+		"H":
+			region_y = 108
+	
+	return region_y

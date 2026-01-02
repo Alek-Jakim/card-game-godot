@@ -1,0 +1,39 @@
+[gd_scene load_steps=3 format=3 uid="uid://dibwn1f3wjxli"]
+
+[ext_resource type="Script" uid="uid://daxibbbnyncre" path="res://deck.gd" id="1_sdhao"]
+[ext_resource type="Texture2D" uid="uid://bxeqppcbquggm" path="res://assets/images/cards.png" id="2_6rnap"]
+
+[node name="Deck" type="Node2D"]
+z_index = 5
+script = ExtResource("1_sdhao")
+
+[node name="Layer1" type="Sprite2D" parent="."]
+position = Vector2(-1, 2)
+texture = ExtResource("2_6rnap")
+region_enabled = true
+region_rect = Rect2(350, 72, 25, 36)
+
+[node name="Layer2" type="Sprite2D" parent="."]
+position = Vector2(1, 1)
+texture = ExtResource("2_6rnap")
+region_enabled = true
+region_rect = Rect2(350, 72, 25, 36)
+
+[node name="Layer3" type="Sprite2D" parent="."]
+position = Vector2(2, 0)
+texture = ExtResource("2_6rnap")
+region_enabled = true
+region_rect = Rect2(350, 72, 25, 36)
+
+[node name="Label" type="Label" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -5.0
+offset_top = 21.417
+offset_right = 5.0
+offset_bottom = 32.583668
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 8
+text = "52"

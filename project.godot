@@ -1,0 +1,48 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="war-card-game"
+run/main_scene="uid://cjmqvg2dixslm"
+config/features=PackedStringArray("4.5", "Forward Plus")
+
+[autoload]
+
+Global="*res://Global/Global.gd"
+
+[display]
+
+window/size/viewport_width=320
+window/size/viewport_height=180
+window/size/window_width_override=1920
+window/size/window_height_override=1080
+window/stretch/mode="canvas_items"
+
+[file_customization]
+
+folder_colors={
+"res://Global/": "orange",
+"res://assets/": "green",
+"res://scenes/": "red"
+}
+
+[global_group]
+
+card=""
+
+[gui]
+
+theme/default_font_multichannel_signed_distance_field=true
+theme/default_font_generate_mipmaps=true
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
