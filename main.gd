@@ -7,11 +7,14 @@ extends Node2D
 @onready var draw_card_sound = $DrawCardSound
 @onready var background_music = $BackgroundMusic
 @onready var draw_button = $DrawButton
+@onready var game_over_modal = $GameOverModal
 
-
+enum GameState {Playing, GameOver}
+var game_state = GameState.Playing
+var is_drawing = false
+const INITIAL_DECK_SIZE = 10
 
 signal cards_drawn
-
 
 var player_deck
 var current_player_card
@@ -22,8 +25,31 @@ var current_opponent_card
 var war_pile: Array = []
 var is_war := false
 
+func check_game_over() -> bool:
+	if player_deck.deck.is_empty() and opponent_deck.deck.is_empty():
+		end_game("It's a draw!")
+		return true
+	if player_deck.deck.is_empty():
+		end_game("Opponent Wins!")
+		return true
+
+	if opponent_deck.deck.is_empty():
+		end_game("Player Wins!")
+		return true
+
+	return false
+
+func end_game(result_text: String):
+	game_state = GameState.GameOver
+	game_over_modal.show_game_result(result_text)
+	game_over_modal.position = Vector2(160, 90)
+	draw_button.disabled = true
+
 func start_war():
 	for i in 3:
+		if check_game_over():
+			return
+
 		var player_card = initialize_card(Global.Players.Player, player_deck, Global.DeckColor.Pink, true)
 		var enemy_card = initialize_card(Global.Players.Opponent, opponent_deck, Global.DeckColor.Black, true)
 		
@@ -49,7 +75,6 @@ func start_war():
 	
 
 func resolve_draw(winner_deck, winner):
-	print(player_deck.deck)
 	await get_tree().create_timer(1).timeout
 	
 	winner.pop(1.5, 0.3)
@@ -68,8 +93,10 @@ func resolve_draw(winner_deck, winner):
 
 	war_pile.clear()
 	is_war = false
-
 	draw_button.disabled = false
+
+	check_game_over()
+	
 
 func determine_draw_winner():
 	var player_value = Global.CARD_VALUES[current_player_card.value]
@@ -87,16 +114,16 @@ func determine_draw_winner():
 	else:
 		print("WAR!")
 		await get_tree().create_timer(1).timeout
-		
 		is_war = true
 		await start_war()
 		
+	is_drawing = false
 		
 
 
 func render_deck(pos: Vector2, color: Global.DeckColor):
 	
-	var deck = generate_deck()
+	var deck = generate_deck(INITIAL_DECK_SIZE)
 	var card_deck = deck_scene.instantiate()
 	card_deck.position = pos
 	card_deck.deck = deck
@@ -129,16 +156,29 @@ func generate_deck(deck_size = 52):
 	
 	return deck
 	
+
+func set_game_state(state: GameState):
+	game_state = state
+
 	
 func _process(_delta: float) -> void:
-	if not current_opponent_card or not current_player_card:
+	
+	if game_state != GameState.Playing:
+		no_cards_label.hide()
+		return
+
+	if not current_opponent_card or not current_player_card and game_state == GameState.Playing:
 		no_cards_label.show()
 	else:
 		no_cards_label.hide()
-
-		
-		
+	
+			
 func initialize_card(who: Global.Players, card_deck, deck_color: Global.DeckColor, is_war_scenario = false):
+	
+	if card_deck.deck.is_empty():
+		check_game_over()
+		return null
+		
 	var card = card_scene.instantiate()
 	
 	card.set_deck_color(deck_color)
@@ -165,14 +205,26 @@ func initialize_card(who: Global.Players, card_deck, deck_color: Global.DeckColo
 	return card
 	
 func draw_cards():
+	if game_state == GameState.GameOver:
+		return
+
+	if check_game_over():
+		return
+
+	is_drawing = true
+		
 	if current_player_card:
 		current_player_card.queue_free()
 	current_player_card = initialize_card(Global.Players.Player, player_deck, Global.DeckColor.Pink)
+	if current_player_card == null:
+		return
 	
 	if current_opponent_card:
 		current_opponent_card.queue_free()
 	current_opponent_card = initialize_card(Global.Players.Opponent, opponent_deck, Global.DeckColor.Black)
-	
+	if current_opponent_card == null:
+		return
+			
 	add_child(current_player_card)
 	add_child(current_opponent_card)
 	
@@ -194,3 +246,16 @@ func _on_cards_drawn() -> void:
 
 
 	
+func _on_check_game_over() -> void:
+	if player_deck.deck.size() == 0:
+		game_over_modal.show_game_result("Opponent Wins!")
+		game_state = GameState.GameOver
+	elif opponent_deck.deck.size() == 0:
+		game_over_modal.show_game_result("Player Wins!")
+		game_state = GameState.GameOver
+
+	game_over_modal.position = Vector2(160, 90)
+
+
+func _on_game_over_modal_restart_requested() -> void:
+	get_tree().reload_current_scene()

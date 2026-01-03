@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://cjmqvg2dixslm"]
+[gd_scene load_steps=6 format=3 uid="uid://cjmqvg2dixslm"]
 
 [ext_resource type="Script" uid="uid://coc135b4agwom" path="res://main.gd" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://cn7x0uyte018n" path="res://scenes/draw_button.tscn" id="2_0xm2m"]
 [ext_resource type="AudioStream" uid="uid://c20alea5p46hy" path="res://assets/draw_card_sound.mp3" id="3_jyhfs"]
 [ext_resource type="AudioStream" uid="uid://bj0unjfaud7pk" path="res://assets/background_song_2.mp3" id="4_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://cgcjttahn2jdy" path="res://scenes/game_over_modal.tscn" id="5_tbgi4"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_0xm2m")
@@ -68,4 +69,8 @@ stream = ExtResource("4_jyhfs")
 volume_db = -5.284
 parameters/looping = true
 
+[node name="GameOverModal" parent="." instance=ExtResource("5_tbgi4")]
+visible = false
+
 [connection signal="cards_drawn" from="." to="." method="_on_cards_drawn"]
+[connection signal="restart_requested" from="GameOverModal" to="." method="_on_game_over_modal_restart_requested"]
