@@ -49,6 +49,7 @@ func start_war():
 	
 
 func resolve_draw(winner_deck, winner):
+	print(player_deck.deck)
 	await get_tree().create_timer(1).timeout
 	
 	winner.pop(1.5, 0.3)
@@ -109,7 +110,7 @@ func render_deck(pos: Vector2, color: Global.DeckColor):
 func combine_val_and_suit(val: String, suit: String):
 	return val + "." + suit
 	
-func generate_deck():
+func generate_deck(deck_size = 52):
 	var deck = []
 	
 	for val in Global.VALUES:
@@ -118,6 +119,9 @@ func generate_deck():
 			deck.append(card)
 			
 	deck.shuffle()
+	
+	if deck_size < 52:
+		deck = deck.slice(0, deck_size)
 	
 	## This is to test war scenario - TODO: Remove later
 	#var test_war_card = Global.VALUES[len(Global.VALUES) - 1] + "." + Global.SUITS[1]
@@ -181,12 +185,12 @@ func draw_cards():
 func _ready() -> void:	
 	background_music.play()
 	
-	player_deck = generate_deck()
-	opponent_deck = generate_deck()
-	
 	player_deck = render_deck(Vector2(295, 145), Global.DeckColor.Pink)
 	opponent_deck = render_deck(Vector2(25, 35), Global.DeckColor.Black)
 
 
 func _on_cards_drawn() -> void:
 	await determine_draw_winner()
+
+
+	

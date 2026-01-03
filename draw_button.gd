@@ -1,7 +1,6 @@
 extends Button
 
 var parent
-var counter = 0
 
 func _gui_input(event: InputEvent) -> void:
 	if disabled:
@@ -19,5 +18,3 @@ func _ready() -> void:
 
 func _on_pressed() -> void:
 	parent.draw_cards()
-	counter += 1
-	print(counter)
