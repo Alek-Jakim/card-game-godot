@@ -12,8 +12,6 @@ extends Node2D
 
 signal cards_drawn
 
-var cards_are_drawn = false
-
 
 var player_deck
 var current_player_card
@@ -22,47 +20,64 @@ var opponent_deck
 var current_opponent_card
 
 
-func determine_draw_winner():
-	var winner
-	var loser
-	
-	var winner_deck
-	
-	var cards_to_add = []
-	
-	var player_value = Global.CARD_VALUES[current_player_card.value]
-	var opponent_value = Global.CARD_VALUES[current_opponent_card.value]
-	
-	if player_value > opponent_value:
-		winner = current_player_card
-		loser = current_opponent_card
-		winner_deck = player_deck
-	elif opponent_value > player_value:
-		winner = current_opponent_card
-		loser = current_player_card
-		winner_deck = opponent_deck
-	else:
-		return
-	cards_to_add.append(winner)
-	cards_to_add.append(loser)
-	
-	for card in cards_to_add:
-		card.z_index = 5
-		winner_deck.z_index = 10
+var war_pile: Array = []
+var is_war := false
 
+func resolve_draw(winner_deck, winner):
 	await get_tree().create_timer(1).timeout
 	
 	winner.pop(1.5, 0.3)
 	
 	await get_tree().create_timer(1).timeout
 
-	winner.move_to(winner_deck.position, 0.4, true)
-	loser.move_to(winner_deck.position, 0.4, true)
+	for card in war_pile:
+		card.move_to(winner_deck.position, 0.4, true)
 
-	winner_deck.deck.append_array(cards_to_add)
+	winner_deck.deck.append_array(war_pile)
 	winner_deck.update_label()
-			
+
+	war_pile.clear()
+	is_war = false
+
 	draw_button.disabled = false
+
+func determine_draw_winner():
+	var player_value = Global.CARD_VALUES[current_player_card.value]
+	var opponent_value = Global.CARD_VALUES[current_opponent_card.value]
+
+	# Always add shown cards to the pile
+	war_pile.append(current_player_card)
+	war_pile.append(current_opponent_card)
+
+	if player_value > opponent_value:
+		await resolve_draw(player_deck, current_player_card)
+	elif opponent_value > player_value:
+		await resolve_draw(opponent_deck, current_opponent_card)
+	else:
+		print("WAR!")
+		#await start_war()
+		
+		
+	#cards_to_add.append(winner)
+	#cards_to_add.append(loser)
+	#
+	#for card in cards_to_add:
+		#card.z_index = 5
+		#winner_deck.z_index = 10
+#
+	#await get_tree().create_timer(1).timeout
+	#
+	#winner.pop(1.5, 0.3)
+	#
+	#await get_tree().create_timer(1).timeout
+#
+	#winner.move_to(winner_deck.position, 0.4, true)
+	#loser.move_to(winner_deck.position, 0.4, true)
+#
+	#winner_deck.deck.append_array(cards_to_add)
+	#winner_deck.update_label()
+			#
+	#draw_button.disabled = false
 
 func render_deck(pos: Vector2, color: Global.DeckColor):
 	
@@ -128,9 +143,7 @@ func draw_cards():
 	
 	draw_card_sound.play()
 	draw_button.disabled = true
-	
-	cards_are_drawn = true
-	
+		
 	cards_drawn.emit()
 	
 	
