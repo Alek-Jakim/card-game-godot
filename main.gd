@@ -101,6 +101,10 @@ func generate_deck():
 			
 	deck.shuffle()
 	
+	# This is to test war scenario - TODO: Remove later
+	var test_war_card = Global.VALUES[len(Global.VALUES) - 1] + "." + Global.SUITS[1]
+	deck.push_front(test_war_card)
+	
 	return deck
 	
 	
