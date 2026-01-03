@@ -31,3 +31,4 @@ func set_deck_color(color: Global.DeckColor):
 
 func update_label():
 	deck_label.text = str(len(deck))
+	

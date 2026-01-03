@@ -19,7 +19,6 @@ var current_player_card
 var opponent_deck
 var current_opponent_card
 
-
 var war_pile: Array = []
 var is_war := false
 
@@ -35,6 +34,7 @@ func start_war():
 			
 		add_child(player_card)
 		add_child(enemy_card)
+		draw_card_sound.play()
 		war_pile.append_array([player_card, enemy_card])
 		await get_tree().create_timer(0.5).timeout
 
@@ -58,7 +58,11 @@ func resolve_draw(winner_deck, winner):
 	for card in war_pile:
 		card.move_to(winner_deck.position, 0.4, true)
 
-	winner_deck.deck.append_array(war_pile)
+	for war_card in war_pile:
+		var card = combine_val_and_suit(war_card.value, war_card.suit)
+		winner_deck.deck.append(card)
+
+
 	winner_deck.update_label()
 
 	war_pile.clear()
@@ -101,12 +105,16 @@ func render_deck(pos: Vector2, color: Global.DeckColor):
 	
 	return card_deck
 	
+	
+func combine_val_and_suit(val: String, suit: String):
+	return val + "." + suit
+	
 func generate_deck():
 	var deck = []
 	
 	for val in Global.VALUES:
 		for suit in Global.SUITS:
-			var card = val + "." + suit
+			var card = combine_val_and_suit(val, suit)
 			deck.append(card)
 			
 	deck.shuffle()
