@@ -12,7 +12,7 @@ extends Node2D
 enum GameState {Playing, GameOver}
 var game_state = GameState.Playing
 var is_drawing = false
-const INITIAL_DECK_SIZE = 10
+const INITIAL_DECK_SIZE = 1
 
 signal cards_drawn
 
@@ -41,8 +41,10 @@ func check_game_over() -> bool:
 
 func end_game(result_text: String):
 	game_state = GameState.GameOver
+	
+	await get_tree().create_timer(0.5).timeout
+
 	game_over_modal.show_game_result(result_text)
-	game_over_modal.position = Vector2(160, 90)
 	draw_button.disabled = true
 
 func start_war():

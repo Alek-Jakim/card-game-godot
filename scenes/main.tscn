@@ -71,6 +71,13 @@ parameters/looping = true
 
 [node name="GameOverModal" parent="." instance=ExtResource("5_tbgi4")]
 visible = false
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 320.0
+offset_bottom = 180.0
+grow_horizontal = 1
+grow_vertical = 1
 
 [connection signal="cards_drawn" from="." to="." method="_on_cards_drawn"]
 [connection signal="restart_requested" from="GameOverModal" to="." method="_on_game_over_modal_restart_requested"]
