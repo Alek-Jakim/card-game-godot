@@ -10,7 +10,7 @@ script = ExtResource("1_6u4wf")
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2_ktuci")
 region_enabled = true
-region_rect = Rect2(0, 0, 25, 36)
+region_rect = Rect2(350, 108, 25, 36)
 
 [node name="CardInDeckSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("3_ktuci")

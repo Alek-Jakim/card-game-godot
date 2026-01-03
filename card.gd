@@ -12,16 +12,26 @@ var hover_speed := 1.6
 var base_position := Vector2.ZERO
 var is_in_position = false
 
+var deck_color
+var is_revealed = true
+
 func _ready() -> void:
+	
 	sprite.region_enabled = true
-	var region_x = Global.determine_card_region_x(value)
-	var region_y = Global.determine_card_region_y(suit)
+	var region_x = Global.determine_card_region_x(value) if is_revealed else 350
+	var region_y = Global.determine_card_region_y(suit) if is_revealed else (72 if deck_color == Global.DeckColor.Black else 108)
 	sprite.region_rect = Rect2(region_x, region_y, Global.CARD_WIDTH, Global.CARD_HEIGHT)
 	
 
 func initialize_card(card_value, card_suit):
 	value = card_value
 	suit = card_suit
+	
+func set_deck_color(color: Global.DeckColor):
+	deck_color = color
+	
+func set_is_revealed(revealed: bool):
+	is_revealed = revealed
 
 func move_to(target_position: Vector2, duration := 0.4, destroy = false):
 	var tween := create_tween()

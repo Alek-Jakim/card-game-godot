@@ -23,6 +23,31 @@ var current_opponent_card
 var war_pile: Array = []
 var is_war := false
 
+func start_war():
+	for i in 3:
+		var player_card = initialize_card(Global.Players.Player, player_deck, Global.DeckColor.Pink, true)
+		var enemy_card = initialize_card(Global.Players.Opponent, opponent_deck, Global.DeckColor.Black, true)
+		
+		# The first 2 cards should be flipped
+		if i != 2:
+			player_card.set_is_revealed(false)
+			enemy_card.set_is_revealed(false)
+			
+		add_child(player_card)
+		add_child(enemy_card)
+		war_pile.append_array([player_card, enemy_card])
+		await get_tree().create_timer(0.5).timeout
+
+	var last_player_card = war_pile[len(war_pile) - 2]
+	var last_opponent_card = war_pile[len(war_pile) - 1]
+	
+	current_player_card = last_player_card
+	current_opponent_card = last_opponent_card
+
+	await determine_draw_winner()
+
+	
+
 func resolve_draw(winner_deck, winner):
 	await get_tree().create_timer(1).timeout
 	
@@ -46,8 +71,9 @@ func determine_draw_winner():
 	var opponent_value = Global.CARD_VALUES[current_opponent_card.value]
 
 	# Always add shown cards to the pile
-	war_pile.append(current_player_card)
-	war_pile.append(current_opponent_card)
+	if not is_war:
+		war_pile.append(current_player_card)
+		war_pile.append(current_opponent_card)
 
 	if player_value > opponent_value:
 		await resolve_draw(player_deck, current_player_card)
@@ -55,29 +81,13 @@ func determine_draw_winner():
 		await resolve_draw(opponent_deck, current_opponent_card)
 	else:
 		print("WAR!")
-		#await start_war()
+		await get_tree().create_timer(1).timeout
+		
+		is_war = true
+		await start_war()
 		
 		
-	#cards_to_add.append(winner)
-	#cards_to_add.append(loser)
-	#
-	#for card in cards_to_add:
-		#card.z_index = 5
-		#winner_deck.z_index = 10
-#
-	#await get_tree().create_timer(1).timeout
-	#
-	#winner.pop(1.5, 0.3)
-	#
-	#await get_tree().create_timer(1).timeout
-#
-	#winner.move_to(winner_deck.position, 0.4, true)
-	#loser.move_to(winner_deck.position, 0.4, true)
-#
-	#winner_deck.deck.append_array(cards_to_add)
-	#winner_deck.update_label()
-			#
-	#draw_button.disabled = false
+
 
 func render_deck(pos: Vector2, color: Global.DeckColor):
 	
@@ -101,9 +111,9 @@ func generate_deck():
 			
 	deck.shuffle()
 	
-	# This is to test war scenario - TODO: Remove later
-	var test_war_card = Global.VALUES[len(Global.VALUES) - 1] + "." + Global.SUITS[1]
-	deck.push_front(test_war_card)
+	## This is to test war scenario - TODO: Remove later
+	#var test_war_card = Global.VALUES[len(Global.VALUES) - 1] + "." + Global.SUITS[1]
+	#deck.push_front(test_war_card)
 	
 	return deck
 	
@@ -116,8 +126,10 @@ func _process(_delta: float) -> void:
 
 		
 		
-func initialize_card(who: Global.Players, card_deck):
+func initialize_card(who: Global.Players, card_deck, deck_color: Global.DeckColor, is_war_scenario = false):
 	var card = card_scene.instantiate()
+	
+	card.set_deck_color(deck_color)
 	
 	var drawn_card = card_deck.deck.pop_front()
 	card_deck.update_label()
@@ -129,18 +141,25 @@ func initialize_card(who: Global.Players, card_deck):
 	
 	card.z_index = 10
 	card_deck.z_index = 5
-	card.move_to(Global.card_positions[who])
 	
+	if not is_war_scenario:
+		card.move_to(Global.card_positions[who])
+	else:
+		if who == Global.Players.Player:
+			card.move_to(Global.card_positions[who] + Vector2(len(war_pile) * 3, 0))
+		else:
+			card.move_to(Global.card_positions[who] - Vector2(len(war_pile) * 3, 0))
+
 	return card
 	
 func draw_cards():
 	if current_player_card:
 		current_player_card.queue_free()
-	current_player_card = initialize_card(Global.Players.Player, player_deck)
+	current_player_card = initialize_card(Global.Players.Player, player_deck, Global.DeckColor.Pink)
 	
 	if current_opponent_card:
 		current_opponent_card.queue_free()
-	current_opponent_card = initialize_card(Global.Players.Opponent, opponent_deck)
+	current_opponent_card = initialize_card(Global.Players.Opponent, opponent_deck, Global.DeckColor.Black)
 	
 	add_child(current_player_card)
 	add_child(current_opponent_card)
@@ -149,8 +168,7 @@ func draw_cards():
 	draw_button.disabled = true
 		
 	cards_drawn.emit()
-	
-	
+		
 	
 func _ready() -> void:	
 	background_music.play()
