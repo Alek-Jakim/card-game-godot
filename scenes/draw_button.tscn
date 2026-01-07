@@ -4,9 +4,9 @@
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uchyk"]
 content_margin_left = 5.0
-content_margin_top = 2.0
+content_margin_top = 5.0
 content_margin_right = 5.0
-content_margin_bottom = 2.0
+content_margin_bottom = 5.0
 bg_color = Color(1, 0.39215687, 0.58431375, 1)
 border_width_left = 2
 border_width_top = 2
@@ -40,19 +40,20 @@ anti_aliasing = false
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hqwrb"]
 content_margin_left = 5.0
-content_margin_top = 2.0
+content_margin_top = 5.0
 content_margin_right = 5.0
-content_margin_bottom = 2.0
+content_margin_bottom = 5.0
 bg_color = Color(1, 0.39215687, 0.58431375, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0, 0, 0, 1)
+border_color = Color(1, 1, 1, 1)
 corner_radius_top_left = 5
 corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
+shadow_color = Color(1, 1, 1, 0.6)
 shadow_size = 2
 anti_aliasing = false
 
@@ -78,6 +79,7 @@ offset_right = 51.0
 offset_bottom = 23.0
 mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 8
 theme_override_styles/normal = SubResource("StyleBoxFlat_uchyk")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_ue17f")

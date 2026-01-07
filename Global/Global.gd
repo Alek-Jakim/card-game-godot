@@ -8,6 +8,8 @@ const CARD_HEIGHT = 36
 
 const VALUES = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A']
 const SUITS = ['S', 'H', 'C', 'D']
+const INITIAL_DECK_SIZE = 10
+const PLAYER_STARTING_CHIPS = 20
 
 const CARD_VALUES = {
 	"2": 2,

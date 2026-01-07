@@ -5,7 +5,6 @@ var value
 var suit
 
 @onready var sprite = $Sprite2D
-@onready var card_in_deck_sound = $CardInDeckSound
 
 var hover_offset := 6.0
 var hover_speed := 1.6
@@ -40,8 +39,6 @@ func move_to(target_position: Vector2, duration := 0.4, destroy = false):
 		.set_ease(Tween.EASE_OUT)
 	
 	if destroy:
-		card_in_deck_sound.play()
-
 		await get_tree().create_timer(0.4).timeout
 
 		queue_free()

@@ -5,25 +5,76 @@ extends Node2D
 
 @onready var no_cards_label = $NoCardsLabel
 @onready var draw_card_sound = $DrawCardSound
+@onready var money_sound = $MoneySound
 @onready var background_music = $BackgroundMusic
+@onready var card_in_deck_sound = $CardInDeckSound
 @onready var draw_button = $DrawButton
 @onready var game_over_modal = $GameOverModal
+@onready var chip_bottom_left = $ChipBottomLeft
+@onready var chip_middle = $ChipMiddle
+
+#----Player----
+var player_deck
+var current_player_card
+var player_chips = Global.PLAYER_STARTING_CHIPS
+var draw_streak = 0
+
+# Betting
+func get_multiplier(is_war_mode: bool, war_streak_amount: int):
+	var multiplier = 2
+	
+	if not is_war_mode:
+		return multiplier
+		
+	match war_streak_amount:
+		1:
+			multiplier = 3
+		2:
+			multiplier = 5
+		3, 4:
+			multiplier = 7
+		5, 6, 7:
+			multiplier = 10
+		_:
+			multiplier = 2
+	
+	return multiplier
+
 
 enum GameState {Playing, GameOver}
+enum DrawWinner {Player, Opponent, None}
+
+var draw_winner = DrawWinner.None
+
+var chips_betted = 0
 var game_state = GameState.Playing
 var is_drawing = false
-const INITIAL_DECK_SIZE = 1
 
 signal cards_drawn
 
-var player_deck
-var current_player_card
 
 var opponent_deck
 var current_opponent_card
 
 var war_pile: Array = []
 var is_war := false
+var war_streak = 0
+
+
+
+func _ready() -> void:	
+	game_over_modal.position = (get_viewport_rect().size / 2) - game_over_modal.size / 2
+	
+	background_music.play()
+	
+	player_deck = render_deck(Vector2(295, 145), Global.DeckColor.Pink)
+	opponent_deck = render_deck(Vector2(25, 35), Global.DeckColor.Black)
+
+
+
+
+func can_draw() -> bool:
+	return game_state == GameState.Playing and not is_drawing
 
 func check_game_over() -> bool:
 	if player_deck.deck.is_empty() and opponent_deck.deck.is_empty():
@@ -38,6 +89,12 @@ func check_game_over() -> bool:
 		return true
 
 	return false
+	
+func get_chips_betted():
+	return chips_betted
+
+func get_player_chips():
+	return player_chips
 
 func end_game(result_text: String):
 	game_state = GameState.GameOver
@@ -74,7 +131,37 @@ func start_war():
 
 	await determine_draw_winner()
 
+
+
+func resolve_bet():
+	if draw_winner == DrawWinner.Player:
+		var multipler = get_multiplier(is_war, war_streak)
+		var chips_won = chips_betted * multipler
+		player_chips += chips_won
+		
+		chip_middle.update_label()
+		chip_bottom_left.update_label()
+		money_sound.play()
+		
+	chips_betted = 0
+
+
+# When the streak reaches a certain number, player gets chips
+func resolve_draw_streak(streak: int):
+	var chips_won = 0
+	match streak:
+		3:
+			chips_won = 5
+		4:
+			chips_won = 10
+		5:
+			chips_won = 15
+		6:
+			chips_won = 25
 	
+	player_chips += chips_won
+	money_sound.play()
+	chip_middle.update_label()
 
 func resolve_draw(winner_deck, winner):
 	await get_tree().create_timer(1).timeout
@@ -90,11 +177,11 @@ func resolve_draw(winner_deck, winner):
 		var card = combine_val_and_suit(war_card.value, war_card.suit)
 		winner_deck.deck.append(card)
 
+	card_in_deck_sound.play()
 
 	winner_deck.update_label()
 
 	war_pile.clear()
-	is_war = false
 	draw_button.disabled = false
 
 	check_game_over()
@@ -111,21 +198,29 @@ func determine_draw_winner():
 
 	if player_value > opponent_value:
 		await resolve_draw(player_deck, current_player_card)
+		draw_winner = DrawWinner.Player
+		draw_streak += 1
+		resolve_draw_streak(draw_streak)
 	elif opponent_value > player_value:
 		await resolve_draw(opponent_deck, current_opponent_card)
+		draw_winner = DrawWinner.Opponent
+		draw_streak = 0
 	else:
-		print("WAR!")
 		await get_tree().create_timer(1).timeout
 		is_war = true
+		war_streak += 1
 		await start_war()
 		
+	resolve_bet()
 	is_drawing = false
+	is_war = false
+	war_streak = 0
 		
 
 
 func render_deck(pos: Vector2, color: Global.DeckColor):
 	
-	var deck = generate_deck(INITIAL_DECK_SIZE)
+	var deck = generate_deck(Global.INITIAL_DECK_SIZE)
 	var card_deck = deck_scene.instantiate()
 	card_deck.position = pos
 	card_deck.deck = deck
@@ -152,9 +247,10 @@ func generate_deck(deck_size = 52):
 	if deck_size < 52:
 		deck = deck.slice(0, deck_size)
 	
-	## This is to test war scenario - TODO: Remove later
-	#var test_war_card = Global.VALUES[len(Global.VALUES) - 1] + "." + Global.SUITS[1]
-	#deck.push_front(test_war_card)
+	# This is to test war scenario - TODO: Remove later
+	var test_war_card = Global.VALUES[len(Global.VALUES) - 1] + "." + Global.SUITS[1]
+
+	deck.push_front(test_war_card)
 	
 	return deck
 	
@@ -165,14 +261,10 @@ func set_game_state(state: GameState):
 	
 func _process(_delta: float) -> void:
 	
-	if game_state != GameState.Playing:
-		no_cards_label.hide()
-		return
-
-	if not current_opponent_card or not current_player_card and game_state == GameState.Playing:
-		no_cards_label.show()
+	if chips_betted == 0:
+		chip_middle.hide()
 	else:
-		no_cards_label.hide()
+		chip_middle.show()
 	
 			
 func initialize_card(who: Global.Players, card_deck, deck_color: Global.DeckColor, is_war_scenario = false):
@@ -207,9 +299,10 @@ func initialize_card(who: Global.Players, card_deck, deck_color: Global.DeckColo
 	return card
 	
 func draw_cards():
+	if not can_draw():
+		return
 	if game_state == GameState.GameOver:
 		return
-
 	if check_game_over():
 		return
 
@@ -236,16 +329,15 @@ func draw_cards():
 	cards_drawn.emit()
 		
 	
-func _ready() -> void:	
-	background_music.play()
-	
-	player_deck = render_deck(Vector2(295, 145), Global.DeckColor.Pink)
-	opponent_deck = render_deck(Vector2(25, 35), Global.DeckColor.Black)
 
 
+
+
+
+
+# Signal Events
 func _on_cards_drawn() -> void:
 	await determine_draw_winner()
-
 
 	
 func _on_check_game_over() -> void:
@@ -261,3 +353,15 @@ func _on_check_game_over() -> void:
 
 func _on_game_over_modal_restart_requested() -> void:
 	get_tree().reload_current_scene()
+
+
+func _on_bet_button_pressed() -> void:
+	if not player_chips >= 5:
+		return 
+		
+	chips_betted += 5
+	player_chips -= 5
+	
+	chip_middle.update_label()
+	chip_bottom_left.update_label()
+	money_sound.play()

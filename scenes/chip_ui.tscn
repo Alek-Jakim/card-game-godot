@@ -1,0 +1,32 @@
+[gd_scene load_steps=4 format=3 uid="uid://cl2t7ie3um7av"]
+
+[ext_resource type="Texture2D" uid="uid://c3yt3a74jyd" path="res://assets/images/chips.png" id="1_3ktk1"]
+[ext_resource type="Script" uid="uid://bygmfn55f5aos" path="res://scenes/chip_ui.gd" id="1_uspgk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uspgk"]
+atlas = ExtResource("1_3ktk1")
+region = Rect2(76, 0, 19, 19)
+
+[node name="ChipUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_uspgk")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_right = 46.0
+offset_bottom = 19.0
+theme_override_constants/separation = 2
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer"]
+layout_mode = 2
+texture = SubResource("AtlasTexture_uspgk")
+
+[node name="Label" type="Label" parent="HBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "3"

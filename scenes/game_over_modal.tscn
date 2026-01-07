@@ -1,6 +1,53 @@
-[gd_scene load_steps=2 format=3 uid="uid://cgcjttahn2jdy"]
+[gd_scene load_steps=5 format=3 uid="uid://cgcjttahn2jdy"]
 
 [ext_resource type="Script" uid="uid://bbhehkrkp4m43" path="res://scenes/game_over_modal.gd" id="1_v7rsn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v7rsn"]
+bg_color = Color(0, 0, 0, 0.8784314)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.3882353, 0.58431375, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3q66e"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(1, 1, 1, 0.6)
+shadow_size = 3
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mxnhj"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(1, 1, 1, 0.6)
+shadow_size = 3
+anti_aliasing = false
 
 [node name="GameOverModal" type="Control"]
 z_index = 20
@@ -15,7 +62,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1_v7rsn")
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="ColorRect" type="Panel" parent="."]
 z_index = 100
 layout_mode = 1
 anchors_preset = 15
@@ -23,7 +70,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 1)
+theme_override_styles/panel = SubResource("StyleBoxFlat_v7rsn")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="ColorRect"]
 layout_mode = 1
@@ -38,13 +85,22 @@ offset_right = 55.0
 offset_bottom = 28.5
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 10
+alignment = 1
 
 [node name="Label" type="Label" parent="ColorRect/VBoxContainer"]
 layout_mode = 2
-text = "Someone won"
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Player on"
+horizontal_alignment = 1
 
 [node name="Button" type="Button" parent="ColorRect/VBoxContainer"]
 layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/pressed = SubResource("StyleBoxFlat_3q66e")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mxnhj")
 text = "Restart"
 
 [connection signal="pressed" from="ColorRect/VBoxContainer/Button" to="." method="_on_button_pressed"]
