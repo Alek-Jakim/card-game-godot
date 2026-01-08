@@ -44,8 +44,7 @@ func _ready() -> void:
 	shop.position = (get_viewport_rect().size / 2) - shop.size / 2
 	game_over_modal.position = (get_viewport_rect().size / 2) - game_over_modal.size / 2
 	
-	# TODO: CHANGE BACK
-	#background_music.play()
+	background_music.play()
 	
 	player_deck = render_deck(Vector2(295, 145), Global.DeckColor.Pink)
 	opponent_deck = render_deck(Vector2(25, 35), Global.DeckColor.Black)

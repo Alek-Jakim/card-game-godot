@@ -53,7 +53,7 @@ func generate_deck(deck_size = 52):
 		deck = deck.slice(0, deck_size)
 	
 	## This is to test war scenario - TODO: Remove later
-	#var test_war_card = Global.VALUES[len(Global.VALUES) - 1] + "." + Global.SUITS[1]
+	#var test_war_card = VALUES[len(VALUES) - 1] + "." + SUITS[1]
 #
 	#deck.push_front(test_war_card)
 	
