@@ -3,7 +3,6 @@ extends Node2D
 @onready var card_scene = preload("res://scenes/card.tscn")
 @onready var deck_scene = preload("res://scenes/deck.tscn")
 
-@onready var no_cards_label = $NoCardsLabel
 @onready var draw_card_sound = $DrawCardSound
 @onready var money_sound = $MoneySound
 @onready var background_music = $BackgroundMusic
@@ -13,11 +12,50 @@ extends Node2D
 @onready var chip_bottom_left = $ChipBottomLeft
 @onready var chip_middle = $ChipMiddle
 
+
+@onready var shop = $Shop
+
 #----Player----
 var player_deck
-var current_player_card
+var current_player_card: Card
 var player_chips = Global.PLAYER_STARTING_CHIPS
 var draw_streak = 0
+
+enum DrawWinner {Player, Opponent, None}
+var draw_winner = DrawWinner.None
+
+const DEFAULT_BET = 5
+var chips_betted = 0
+var is_drawing = false
+
+signal cards_drawn
+
+
+var opponent_deck
+var current_opponent_card
+
+var war_pile: Array = []
+var is_war := false
+var war_streak = 0
+
+
+func _ready() -> void:	
+	
+	shop.position = (get_viewport_rect().size / 2) - shop.size / 2
+	game_over_modal.position = (get_viewport_rect().size / 2) - game_over_modal.size / 2
+	
+	# TODO: CHANGE BACK
+	#background_music.play()
+	
+	player_deck = render_deck(Vector2(295, 145), Global.DeckColor.Pink)
+	opponent_deck = render_deck(Vector2(25, 35), Global.DeckColor.Black)
+	
+	
+func _process(_delta: float) -> void:
+	if chips_betted == 0:
+		chip_middle.hide()
+	else:
+		chip_middle.show()
 
 # Betting
 func get_multiplier(is_war_mode: bool, war_streak_amount: int):
@@ -41,40 +79,21 @@ func get_multiplier(is_war_mode: bool, war_streak_amount: int):
 	return multiplier
 
 
-enum GameState {Playing, GameOver}
-enum DrawWinner {Player, Opponent, None}
+func win_money(amount: int):
+	player_chips += amount
+	money_sound.play()
+	chip_bottom_left.update_label()
 
-var draw_winner = DrawWinner.None
+func lose_money(amount: int):
+	player_chips -= amount
+	money_sound.play()
+	chip_bottom_left.update_label()
 
-var chips_betted = 0
-var game_state = GameState.Playing
-var is_drawing = false
-
-signal cards_drawn
-
-
-var opponent_deck
-var current_opponent_card
-
-var war_pile: Array = []
-var is_war := false
-var war_streak = 0
-
-
-
-func _ready() -> void:	
-	game_over_modal.position = (get_viewport_rect().size / 2) - game_over_modal.size / 2
-	
-	background_music.play()
-	
-	player_deck = render_deck(Vector2(295, 145), Global.DeckColor.Pink)
-	opponent_deck = render_deck(Vector2(25, 35), Global.DeckColor.Black)
-
-
-
+func has_enough_money(current_player_chips, cost):
+	return current_player_chips >= cost
 
 func can_draw() -> bool:
-	return game_state == GameState.Playing and not is_drawing
+	return Global.game_state == Global.GameState.Playing and not is_drawing
 
 func check_game_over() -> bool:
 	if player_deck.deck.is_empty() and opponent_deck.deck.is_empty():
@@ -97,7 +116,7 @@ func get_player_chips():
 	return player_chips
 
 func end_game(result_text: String):
-	game_state = GameState.GameOver
+	Global.set_game_state(Global.GameState.GameOver)
 	
 	await get_tree().create_timer(0.5).timeout
 
@@ -117,8 +136,7 @@ func start_war():
 			player_card.set_is_revealed(false)
 			enemy_card.set_is_revealed(false)
 			
-		add_child(player_card)
-		add_child(enemy_card)
+		place_cards([player_card, enemy_card])
 		draw_card_sound.play()
 		war_pile.append_array([player_card, enemy_card])
 		await get_tree().create_timer(0.5).timeout
@@ -137,11 +155,11 @@ func resolve_bet():
 	if draw_winner == DrawWinner.Player:
 		var multipler = get_multiplier(is_war, war_streak)
 		var chips_won = chips_betted * multipler
-		player_chips += chips_won
+		
+		win_money(chips_won)
 		
 		chip_middle.update_label()
 		chip_bottom_left.update_label()
-		money_sound.play()
 		
 	chips_betted = 0
 
@@ -156,11 +174,13 @@ func resolve_draw_streak(streak: int):
 			chips_won = 10
 		5:
 			chips_won = 15
-		6:
+		6, 7, 8, 9, 10:
 			chips_won = 25
+		11, 12, 13, 14, 15, 16:
+			chips_won = 50
+
 	
-	player_chips += chips_won
-	money_sound.play()
+	win_money(chips_won)
 	chip_middle.update_label()
 
 func resolve_draw(winner_deck, winner):
@@ -174,7 +194,7 @@ func resolve_draw(winner_deck, winner):
 		card.move_to(winner_deck.position, 0.4, true)
 
 	for war_card in war_pile:
-		var card = combine_val_and_suit(war_card.value, war_card.suit)
+		var card = Global.combine_val_and_suit(war_card.value, war_card.suit)
 		winner_deck.deck.append(card)
 
 	card_in_deck_sound.play()
@@ -200,6 +220,8 @@ func determine_draw_winner():
 		await resolve_draw(player_deck, current_player_card)
 		draw_winner = DrawWinner.Player
 		draw_streak += 1
+		win_money(1)
+		
 		resolve_draw_streak(draw_streak)
 	elif opponent_value > player_value:
 		await resolve_draw(opponent_deck, current_opponent_card)
@@ -220,7 +242,7 @@ func determine_draw_winner():
 
 func render_deck(pos: Vector2, color: Global.DeckColor):
 	
-	var deck = generate_deck(Global.INITIAL_DECK_SIZE)
+	var deck = Global.generate_deck(Global.INITIAL_DECK_SIZE)
 	var card_deck = deck_scene.instantiate()
 	card_deck.position = pos
 	card_deck.deck = deck
@@ -230,45 +252,17 @@ func render_deck(pos: Vector2, color: Global.DeckColor):
 	
 	return card_deck
 	
-	
-func combine_val_and_suit(val: String, suit: String):
-	return val + "." + suit
-	
-func generate_deck(deck_size = 52):
-	var deck = []
-	
-	for val in Global.VALUES:
-		for suit in Global.SUITS:
-			var card = combine_val_and_suit(val, suit)
-			deck.append(card)
-			
-	deck.shuffle()
-	
-	if deck_size < 52:
-		deck = deck.slice(0, deck_size)
-	
-	# This is to test war scenario - TODO: Remove later
-	var test_war_card = Global.VALUES[len(Global.VALUES) - 1] + "." + Global.SUITS[1]
 
-	deck.push_front(test_war_card)
-	
-	return deck
+func add_card_to_deck(value, suit, cost):
+	var card = Global.combine_val_and_suit(value, suit)
+	player_deck.deck.push_front(card)
+	lose_money(cost)
+	player_deck.update_label()
 	
 
-func set_game_state(state: GameState):
-	game_state = state
 
-	
-func _process(_delta: float) -> void:
-	
-	if chips_betted == 0:
-		chip_middle.hide()
-	else:
-		chip_middle.show()
-	
 			
 func initialize_card(who: Global.Players, card_deck, deck_color: Global.DeckColor, is_war_scenario = false):
-	
 	if card_deck.deck.is_empty():
 		check_game_over()
 		return null
@@ -301,10 +295,10 @@ func initialize_card(who: Global.Players, card_deck, deck_color: Global.DeckColo
 func draw_cards():
 	if not can_draw():
 		return
-	if game_state == GameState.GameOver:
+	if Global.is_game_over():
 		return
-	if check_game_over():
-		return
+	#if check_game_over():
+		#return
 
 	is_drawing = true
 		
@@ -320,19 +314,18 @@ func draw_cards():
 	if current_opponent_card == null:
 		return
 			
-	add_child(current_player_card)
-	add_child(current_opponent_card)
+	place_cards([current_player_card, current_opponent_card])
 	
 	draw_card_sound.play()
 	draw_button.disabled = true
 		
 	cards_drawn.emit()
 		
-	
 
-
-
-
+# Simple places (renders) the player/opponent cards
+func place_cards(cards: Array[Card]):
+	for card in cards:
+		add_child(card)
 
 
 # Signal Events
@@ -341,12 +334,12 @@ func _on_cards_drawn() -> void:
 
 	
 func _on_check_game_over() -> void:
-	if player_deck.deck.size() == 0:
-		game_over_modal.show_game_result("Opponent Wins!")
-		game_state = GameState.GameOver
-	elif opponent_deck.deck.size() == 0:
-		game_over_modal.show_game_result("Player Wins!")
-		game_state = GameState.GameOver
+	var player_won = true if opponent_deck.deck.size() == 0 else false
+	var game_winner_text = "Opponent Wins!" if not player_won else "Player Wins!"
+	
+	if player_deck.deck.size() == 0 or opponent_deck.deck.size() == 0:
+		game_over_modal.show_game_result(game_winner_text)
+		Global.set_game_state(Global.GameState.GameOver)
 
 	game_over_modal.position = Vector2(160, 90)
 
@@ -356,12 +349,13 @@ func _on_game_over_modal_restart_requested() -> void:
 
 
 func _on_bet_button_pressed() -> void:
-	if not player_chips >= 5:
+	if not has_enough_money(player_chips, DEFAULT_BET) or is_drawing:
 		return 
-		
-	chips_betted += 5
-	player_chips -= 5
+	
+	var amount_betted = DEFAULT_BET
+	
+	chips_betted += amount_betted
+	lose_money(amount_betted)
 	
 	chip_middle.update_label()
 	chip_bottom_left.update_label()
-	money_sound.play()

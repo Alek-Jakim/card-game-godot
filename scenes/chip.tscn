@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://s48e757nmoye"]
 
 [ext_resource type="Texture2D" uid="uid://c3yt3a74jyd" path="res://assets/images/chips.png" id="1_qd6vh"]
-[ext_resource type="Script" uid="uid://ddxwr87bjuudm" path="res://scenes/chip.gd" id="1_su0yu"]
+[ext_resource type="Script" uid="uid://ddxwr87bjuudm" path="res://scripts/chip.gd" id="1_su0yu"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qd6vh"]
 atlas = ExtResource("1_qd6vh")

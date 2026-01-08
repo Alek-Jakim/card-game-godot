@@ -1,16 +1,24 @@
 extends Node
 
 
+
+enum GameState {Playing, GameOver}
+var game_state = GameState.Playing
+
+
+func set_game_state(state: GameState):
+	game_state = state
+	
+func is_game_over() -> bool:
+	return game_state == GameState.GameOver
+
 const CARD_WIDTH = 25
 const CARD_HEIGHT = 36
-
-
 
 const VALUES = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A']
 const SUITS = ['S', 'H', 'C', 'D']
 const INITIAL_DECK_SIZE = 10
 const PLAYER_STARTING_CHIPS = 20
-
 const CARD_VALUES = {
 	"2": 2,
 	"3": 3,
@@ -27,6 +35,30 @@ const CARD_VALUES = {
 	"A": 14
 }
 
+
+func combine_val_and_suit(val: String, suit: String):
+	return val + "." + suit
+
+func generate_deck(deck_size = 52):
+	var deck = []
+	
+	for val in VALUES:
+		for suit in SUITS:
+			var card = combine_val_and_suit(val, suit)
+			deck.append(card)
+			
+	deck.shuffle()
+	
+	if deck_size < 52:
+		deck = deck.slice(0, deck_size)
+	
+	## This is to test war scenario - TODO: Remove later
+	#var test_war_card = Global.VALUES[len(Global.VALUES) - 1] + "." + Global.SUITS[1]
+#
+	#deck.push_front(test_war_card)
+	
+	return deck
+
 enum Players {Player, Opponent}
 enum DeckColor {Black, Pink}
 
@@ -35,11 +67,12 @@ var card_positions = {
 	Players.Opponent: Vector2(160, 50)
 }
 
-func determine_card_region_x(value: String):
+
+func determine_card_region_x(card_value: String):
 	var region_x: int
-	if not value:
+	if not card_value:
 		return
-	match value:
+	match card_value:
 		"A":   region_x = 0
 		"2":   region_x = 25
 		"3":   region_x = 50
@@ -56,11 +89,11 @@ func determine_card_region_x(value: String):
 	
 	return region_x
 	
-func determine_card_region_y(suit: String):
+func determine_card_region_y(card_suit: String):
 	var region_y: int
-	if not suit:
+	if not card_suit:
 		return
-	match suit:
+	match card_suit:
 		"C":
 			region_y = 0
 		"D":

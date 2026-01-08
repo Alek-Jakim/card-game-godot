@@ -1,0 +1,45 @@
+[gd_scene load_steps=6 format=3 uid="uid://0pugfi1783ic"]
+
+[ext_resource type="Script" uid="uid://bk47vkew73ox8" path="res://scripts/shop_card.gd" id="1_1osqc"]
+[ext_resource type="Texture2D" uid="uid://bxeqppcbquggm" path="res://assets/images/cards.png" id="1_pce6i"]
+[ext_resource type="Texture2D" uid="uid://c3yt3a74jyd" path="res://assets/images/chips.png" id="2_y3h8k"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y3h8k"]
+atlas = ExtResource("1_pce6i")
+region = Rect2(0, 0, 25, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1osqc"]
+atlas = ExtResource("2_y3h8k")
+region = Rect2(76, 0, 19, 19)
+
+[node name="ShopCard" type="Control" groups=["shop_card"]]
+custom_minimum_size = Vector2(25, 26)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1osqc")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 36.0
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer"]
+layout_mode = 2
+texture = SubResource("AtlasTexture_y3h8k")
+stretch_mode = 3
+
+[node name="BuyCardButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "99"
+icon = SubResource("AtlasTexture_1osqc")
+icon_alignment = 2
+expand_icon = true
+
+[connection signal="pressed" from="VBoxContainer/BuyCardButton" to="." method="_on_buy_card_button_pressed"]

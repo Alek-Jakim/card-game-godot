@@ -17,11 +17,9 @@ func update_label():
 		chip_label.text = str(get_parent().get_player_chips())
 
 func update_child_order() -> void:
-	print("HBox children before: ", hbox.get_children())
 	if label_first:
 		hbox.move_child(chip_label, 0)
 		hbox.move_child(chip_texture, 1)
 	else:
 		hbox.move_child(chip_texture, 0)
 		hbox.move_child(chip_label, 1)
-	print("HBox children after: ", hbox.get_children())

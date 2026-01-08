@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://cyqa5cnxs5bf2"]
 
-[ext_resource type="Script" uid="uid://c5d7iv08g5wt" path="res://card.gd" id="1_6u4wf"]
+[ext_resource type="Script" uid="uid://c5d7iv08g5wt" path="res://scripts/card.gd" id="1_6u4wf"]
 [ext_resource type="Texture2D" uid="uid://bxeqppcbquggm" path="res://assets/images/cards.png" id="2_ktuci"]
 
 [node name="Card" type="Node2D" groups=["card"]]

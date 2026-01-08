@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://cgcjttahn2jdy"]
 
-[ext_resource type="Script" uid="uid://bbhehkrkp4m43" path="res://scenes/game_over_modal.gd" id="1_v7rsn"]
+[ext_resource type="Script" uid="uid://bbhehkrkp4m43" path="res://scripts/game_over_modal.gd" id="1_v7rsn"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v7rsn"]
 bg_color = Color(0, 0, 0, 0.8784314)

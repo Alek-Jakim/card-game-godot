@@ -63,36 +63,3 @@ func pop(scale_amount := 1.15, duration := 0.12):
 		duration
 	).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
 	
-	
-# TODO: Find use case for shake
-func shake(amount := 6.0, duration := 0.15):
-	var original_pos := position
-	var tween := create_tween()
-
-	tween.tween_property(
-		self,
-		"position",
-		original_pos + Vector2(randf_range(-amount, amount), 0),
-		duration * 0.25
-	)
-	tween.tween_property(self, "position", original_pos, duration * 0.75)
-
-
-#TODO: Implement hover
-func start_hover():
-	var tween := create_tween()
-	tween.set_loops()
-
-	tween.tween_property(
-		self,
-		"position",
-		base_position + Vector2(0, -hover_offset),
-		hover_speed
-	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-
-	tween.tween_property(
-		self,
-		"position",
-		base_position,
-		hover_speed
-	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
