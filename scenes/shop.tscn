@@ -1,26 +1,12 @@
-[gd_scene load_steps=6 format=3 uid="uid://cwg1uhcxd8ijk"]
+[gd_scene load_steps=4 format=3 uid="uid://cwg1uhcxd8ijk"]
 
 [ext_resource type="Script" uid="uid://bom7e1k6or3b6" path="res://scripts/shop.gd" id="1_xfvoa"]
-[ext_resource type="Texture2D" uid="uid://c3yt3a74jyd" path="res://assets/images/chips.png" id="2_xfvoa"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bdmwb"]
-bg_color = Color(1, 0.39215687, 0.58431375, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
+bg_color = Color(0, 0, 0, 0.49019608)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1l46r"]
 content_margin_top = 25.0
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1l46r"]
-atlas = ExtResource("2_xfvoa")
-region = Rect2(76, 0, 19, 19)
 
 [node name="Shop" type="Control"]
 z_index = 100
@@ -56,8 +42,9 @@ alignment = 1
 [node name="Label" type="Label" parent="Panel/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 1
+theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = SubResource("StyleBoxEmpty_1l46r")
-text = "Card Shop"
+text = "Treat Yourself"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -89,9 +76,9 @@ text = "Close"
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+tooltip_text = "Costs 5 chips"
 theme_override_font_sizes/font_size = 8
-text = "5 - Reroll"
-icon = SubResource("AtlasTexture_1l46r")
+text = "Reroll"
 
 [connection signal="pressed" from="Panel/HBoxContainer/CloseButton" to="." method="_on_close_button_pressed"]
 [connection signal="pressed" from="Panel/HBoxContainer/RerollButton" to="." method="_on_reroll_button_pressed"]

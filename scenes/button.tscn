@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://bdnofaqy8vjx7"]
+
+[ext_resource type="Texture2D" uid="uid://ccawqkkwbsmmr" path="res://assets/images/button_purple.png" id="1_mi6dp"]
+[ext_resource type="Texture2D" uid="uid://dgfbapfad2kho" path="res://assets/images/button_grey.png" id="2_rhj8v"]
+[ext_resource type="FontFile" uid="uid://c3834wtw0i483" path="res://Spicy Sale.ttf" id="3_3q610"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i7y4x"]
+
+[node name="Button" type="TextureButton"]
+material = SubResource("ShaderMaterial_i7y4x")
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.175, 0.175)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("1_mi6dp")
+texture_disabled = ExtResource("2_rhj8v")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -33.0
+offset_right = 64.0
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_3q610")
+theme_override_font_sizes/font_size = 48
+text = "Draw"
+horizontal_alignment = 1
+vertical_alignment = 1

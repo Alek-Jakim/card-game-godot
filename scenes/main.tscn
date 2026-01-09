@@ -1,7 +1,6 @@
-[gd_scene load_steps=16 format=3 uid="uid://cjmqvg2dixslm"]
+[gd_scene load_steps=12 format=3 uid="uid://cjmqvg2dixslm"]
 
 [ext_resource type="Script" uid="uid://coc135b4agwom" path="res://scripts/main.gd" id="1_0xm2m"]
-[ext_resource type="PackedScene" uid="uid://cn7x0uyte018n" path="res://scenes/draw_button.tscn" id="2_0xm2m"]
 [ext_resource type="AudioStream" uid="uid://c20alea5p46hy" path="res://assets/sounds/draw_card_sound.mp3" id="3_jyhfs"]
 [ext_resource type="AudioStream" uid="uid://bj0unjfaud7pk" path="res://assets/sounds/background_song_2.mp3" id="4_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://cgcjttahn2jdy" path="res://scenes/game_over_modal.tscn" id="5_tbgi4"]
@@ -10,87 +9,8 @@
 [ext_resource type="PackedScene" uid="uid://s48e757nmoye" path="res://scenes/chip.tscn" id="7_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://bxyrclpgmt15i" path="res://scenes/shop_icon.tscn" id="9_85g3d"]
 [ext_resource type="PackedScene" uid="uid://cwg1uhcxd8ijk" path="res://scenes/shop.tscn" id="10_choun"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o6xl0"]
-content_margin_left = 5.0
-content_margin_top = 5.0
-content_margin_right = 5.0
-content_margin_bottom = 5.0
-bg_color = Color(0, 0, 0, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 0.3882353, 0.58431375, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
-anti_aliasing = false
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tipki"]
-content_margin_left = 5.0
-content_margin_top = 5.0
-content_margin_right = 5.0
-content_margin_bottom = 5.0
-bg_color = Color(0, 0, 0, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 0.39215687, 0.58431375, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
-shadow_color = Color(1, 0.39215687, 0.58431375, 1)
-shadow_size = 3
-anti_aliasing = false
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_85g3d"]
-content_margin_left = 5.0
-content_margin_top = 5.0
-content_margin_right = 5.0
-content_margin_bottom = 5.0
-bg_color = Color(0, 0, 0, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 0.39215687, 0.58431375, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
-shadow_color = Color(1, 0.39215687, 0.58431375, 0.43529412)
-shadow_size = 3
-anti_aliasing = false
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ya4ey"]
-bg_color = Color(0.19255564, 0.1925557, 0.19255558, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 0.39215687, 0.58431375, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
-anti_aliasing = false
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_choun"]
-bg_color = Color(0, 0, 0, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 0.39215687, 0.58431375, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
-anti_aliasing = false
+[ext_resource type="PackedScene" uid="uid://bdnofaqy8vjx7" path="res://scenes/button.tscn" id="11_ya4ey"]
+[ext_resource type="Script" uid="uid://2lqpq7dbux22" path="res://scripts/button.gd" id="12_eb6dy"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_0xm2m")
@@ -120,22 +40,8 @@ color = Color(0.5372549, 0.8117647, 0.9411765, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="ShopIcon" parent="." instance=ExtResource("9_85g3d")]
-position = Vector2(238, 157)
-scale = Vector2(0.5, 0.5)
-
-[node name="DrawButton" parent="." instance=ExtResource("2_0xm2m")]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 110.0
-offset_top = 149.0
-offset_right = 161.0
-offset_bottom = 171.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-metadata/_edit_use_anchors_ = true
+position = Vector2(231, 157)
+scale = Vector2(0.4, 0.4)
 
 [node name="DrawCardSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("3_jyhfs")
@@ -162,25 +68,6 @@ offset_bottom = 90.0
 grow_horizontal = 1
 grow_vertical = 1
 
-[node name="BetButton" type="Button" parent="."]
-offset_left = 170.0
-offset_top = 149.0
-offset_right = 221.0
-offset_bottom = 171.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(1, 0.39215687, 0.58431375, 1)
-theme_override_colors/font_disabled_color = Color(0.9144639, 0.9144638, 0.9144638, 0.5019608)
-theme_override_font_sizes/font_size = 8
-theme_override_styles/normal = SubResource("StyleBoxFlat_o6xl0")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_tipki")
-theme_override_styles/hover = SubResource("StyleBoxFlat_85g3d")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_ya4ey")
-theme_override_styles/focus = SubResource("StyleBoxFlat_choun")
-text = "Bet"
-metadata/_edit_group_ = true
-
 [node name="ChipMiddle" parent="." instance=ExtResource("7_o6xl0")]
 offset_left = 140.0
 offset_top = 80.0
@@ -189,14 +76,48 @@ offset_bottom = 99.0
 label_first = true
 
 [node name="ChipBottomLeft" parent="." instance=ExtResource("7_o6xl0")]
-offset_left = 10.0
-offset_top = 149.0
-offset_right = 50.0
-offset_bottom = 168.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 25.0
+offset_top = 150.0
+offset_right = 60.0
+offset_bottom = 169.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 
 [node name="Shop" parent="." instance=ExtResource("10_choun")]
 visible = false
+offset_left = -100.0
+offset_top = -75.0
+offset_right = 220.0
+offset_bottom = 105.0
+
+[node name="DrawButton" parent="." instance=ExtResource("11_ya4ey")]
+offset_left = 98.0
+offset_top = 150.0
+offset_right = 354.0
+offset_bottom = 290.0
+size_flags_horizontal = 0
+script = ExtResource("12_eb6dy")
+
+[node name="BetButton" parent="." instance=ExtResource("11_ya4ey")]
+offset_left = 150.0
+offset_top = 150.0
+offset_right = 406.0
+offset_bottom = 290.0
+script = ExtResource("12_eb6dy")
+button_text = "Bet (5)"
 
 [connection signal="cards_drawn" from="." to="." method="_on_cards_drawn"]
 [connection signal="restart_requested" from="GameOverModal" to="." method="_on_game_over_modal_restart_requested"]
+[connection signal="mouse_entered" from="DrawButton" to="." method="_on_draw_button_mouse_entered"]
+[connection signal="mouse_exited" from="DrawButton" to="." method="_on_draw_button_mouse_exited"]
+[connection signal="pressed" from="DrawButton" to="." method="_on_draw_button_pressed"]
+[connection signal="mouse_entered" from="BetButton" to="." method="_on_bet_button_mouse_entered"]
+[connection signal="mouse_exited" from="BetButton" to="." method="_on_bet_button_mouse_exited"]
 [connection signal="pressed" from="BetButton" to="." method="_on_bet_button_pressed"]

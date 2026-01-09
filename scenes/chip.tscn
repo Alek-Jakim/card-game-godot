@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://s48e757nmoye"]
+[gd_scene load_steps=5 format=3 uid="uid://s48e757nmoye"]
 
 [ext_resource type="Texture2D" uid="uid://c3yt3a74jyd" path="res://assets/images/chips.png" id="1_qd6vh"]
 [ext_resource type="Script" uid="uid://ddxwr87bjuudm" path="res://scripts/chip.gd" id="1_su0yu"]
+[ext_resource type="FontFile" uid="uid://c3834wtw0i483" path="res://Spicy Sale.ttf" id="2_sl27e"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qd6vh"]
 atlas = ExtResource("1_qd6vh")
@@ -16,19 +17,26 @@ script = ExtResource("1_su0yu")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="."]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = -1
+anchor_right = 0.625
+anchor_bottom = 0.84200007
+offset_left = -1.5
+offset_top = -1.5
+offset_right = 3.0
+offset_bottom = 4.001999
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 2
+alignment = 1
 
 [node name="Label" type="Label" parent="HBoxContainer"]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_sl27e")
 theme_override_font_sizes/font_size = 12
 text = "5"
 
 [node name="TextureRect" type="TextureRect" parent="HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 4
+size_flags_vertical = 4
 texture = SubResource("AtlasTexture_qd6vh")

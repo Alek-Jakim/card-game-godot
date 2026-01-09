@@ -5,6 +5,8 @@ extends Node
 enum GameState {Playing, GameOver}
 var game_state = GameState.Playing
 
+#const PINK_COLOR = Color.from_rgba8(255, 99, 149)
+const POP_PINK: Color = Color(1.0, 0.388, 0.584, 1.0)
 
 func set_game_state(state: GameState):
 	game_state = state
@@ -67,7 +69,15 @@ var card_positions = {
 	Players.Opponent: Vector2(160, 50)
 }
 
+var deck_positions = {
+	DeckColor.Pink: Vector2(295, 145),
+	DeckColor.Black: Vector2(25, 35)
+}
 
+
+
+
+# For Atlas Textures
 func determine_card_region_x(card_value: String):
 	var region_x: int
 	if not card_value:
@@ -88,7 +98,8 @@ func determine_card_region_x(card_value: String):
 		"K":   region_x = 300
 	
 	return region_x
-	
+
+# For Atlas Textures
 func determine_card_region_y(card_suit: String):
 	var region_y: int
 	if not card_suit:

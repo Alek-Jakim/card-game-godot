@@ -1,39 +1,39 @@
 extends Control
 
-@onready var buy_button = $VBoxContainer/BuyCardButton
-@onready var card_texture = $VBoxContainer/TextureRect
+@onready var card: TextureButton = $Container/CardTexture
+@onready var card_cost_label = $Container/HBoxContainer/CostLabel
 
-var value = "2"
-var suit = "H"
+var is_hovered = false
+
+var value
+var suit
 
 var cost
 var cost_multiplier = round(randf_range(1.8, 2.5))
 
 var main
 
-signal add_card_to_deck(data)
-
-
 func _ready() -> void:
 	add_to_group("shop_card")
+	
+	assign_card_texture()
+	
+	card_cost_label.text = str(cost)
+	
+	main = get_parent()
+	
+		
+func assign_card_texture(outline: bool = false):
 	var atlas =  AtlasTexture.new()
 	
-	atlas.atlas = load("res://assets/images/cards.png")
+	atlas.atlas = load("res://assets/images/cards.png") if not outline else load("res://assets/images/cards_outline.png")
 	
 	var region_x = Global.determine_card_region_x(value)
 	var region_y = Global.determine_card_region_y(suit)
 	
 	atlas.region = Rect2(region_x, region_y, Global.CARD_WIDTH, Global.CARD_HEIGHT)
 
-	card_texture.texture = atlas
-	
-	main = get_parent()
-		
-		
-func _process(_delta: float) -> void:
-	if int(buy_button.text) == 99:
-		buy_button.text = str(cost)
-
+	card.texture_normal = atlas
 
 func initialize_card(card_value, card_suit):
 	value = card_value
@@ -42,10 +42,24 @@ func initialize_card(card_value, card_suit):
 	cost = int(Global.CARD_VALUES[value] * cost_multiplier)
 
 
-func _on_buy_card_button_pressed() -> void:
+func _on_card_texture_mouse_entered() -> void:
+	is_hovered = true
+	assign_card_texture(true)
+	card.scale = Vector2(1.05, 1.05)
+
+
+func _on_card_texture_mouse_exited() -> void:
+	is_hovered = false
+	assign_card_texture()
+	card.scale = Vector2(1.0, 1.0)
+
+
+func _on_card_texture_pressed() -> void:
 	var main_scene = get_tree().root.get_node("Main")
 	
 	if not main_scene.has_enough_money(main_scene.get_player_chips(), cost):
 		return
 		
 	main_scene.add_card_to_deck(value, suit, cost)
+	
+	queue_free()

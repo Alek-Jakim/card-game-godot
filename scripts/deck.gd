@@ -12,6 +12,9 @@ var sprites
 var deck_color = Global.DeckColor.Black
 var deck
 
+var base_rotation := 0.0
+var time := 0.0
+
 
 func _ready() -> void:
 	sprites = [sprite_layer_1, sprite_layer_2, sprite_layer_3]
@@ -25,6 +28,19 @@ func _ready() -> void:
 		
 	deck_label.text = str(len(deck))
 		
+func _process(delta: float) -> void:
+	wobble_effect(delta)
+	
+	
+func wobble_effect(delta: float):
+	time += delta
+
+	var rot = sin(time * 3.0) * 0.03
+	var scale_pulse = 1.0 + sin(time * 2.5) * 0.015
+
+	rotation = rot
+	scale = Vector2.ONE * scale_pulse
+	
 
 func set_deck_color(color: Global.DeckColor):
 	deck_color = color

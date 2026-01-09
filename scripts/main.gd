@@ -8,6 +8,7 @@ extends Node2D
 @onready var background_music = $BackgroundMusic
 @onready var card_in_deck_sound = $CardInDeckSound
 @onready var draw_button = $DrawButton
+@onready var bet_button = $BetButton
 @onready var game_over_modal = $GameOverModal
 @onready var chip_bottom_left = $ChipBottomLeft
 @onready var chip_middle = $ChipMiddle
@@ -46,8 +47,13 @@ func _ready() -> void:
 	
 	background_music.play()
 	
-	player_deck = render_deck(Vector2(295, 145), Global.DeckColor.Pink)
-	opponent_deck = render_deck(Vector2(25, 35), Global.DeckColor.Black)
+	var pink_deck = Global.DeckColor.Pink
+	var black_deck = Global.DeckColor.Black
+	
+	player_deck = render_deck(Global.deck_positions[pink_deck], pink_deck)
+	opponent_deck = render_deck(Global.deck_positions[black_deck], black_deck)
+	
+	chip_middle.position = (get_viewport_rect().size / 2) - chip_middle.size / 2
 	
 	
 func _process(_delta: float) -> void:
@@ -88,6 +94,9 @@ func lose_money(amount: int):
 	money_sound.play()
 	chip_bottom_left.update_label()
 
+	if not has_enough_money(player_chips, 5):
+		bet_button.disabled = true
+
 func has_enough_money(current_player_chips, cost):
 	return current_player_chips >= cost
 
@@ -121,6 +130,8 @@ func end_game(result_text: String):
 
 	game_over_modal.show_game_result(result_text)
 	draw_button.disabled = true
+	bet_button.disabled = true
+	
 
 func start_war():
 	for i in 3:
@@ -201,8 +212,10 @@ func resolve_draw(winner_deck, winner):
 	winner_deck.update_label()
 
 	war_pile.clear()
+	
 	draw_button.disabled = false
-
+	bet_button.disabled = false
+	
 	check_game_over()
 	
 
@@ -257,6 +270,8 @@ func add_card_to_deck(value, suit, cost):
 	player_deck.deck.push_front(card)
 	lose_money(cost)
 	player_deck.update_label()
+	
+		
 	
 
 
@@ -317,6 +332,7 @@ func draw_cards():
 	
 	draw_card_sound.play()
 	draw_button.disabled = true
+	bet_button.disabled = true
 		
 	cards_drawn.emit()
 		
@@ -358,3 +374,28 @@ func _on_bet_button_pressed() -> void:
 	
 	chip_middle.update_label()
 	chip_bottom_left.update_label()
+
+
+func _on_draw_button_pressed() -> void:
+	draw_cards()
+
+
+
+
+
+
+# Button hover effects
+func _on_draw_button_mouse_entered() -> void:
+	draw_button.hover = true
+
+
+func _on_draw_button_mouse_exited() -> void:
+	draw_button.hover = false
+
+
+func _on_bet_button_mouse_entered() -> void:
+	bet_button.hover = true
+
+
+func _on_bet_button_mouse_exited() -> void:
+	bet_button.hover = false
