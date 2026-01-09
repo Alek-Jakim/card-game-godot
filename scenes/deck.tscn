@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bxeqppcbquggm" path="res://assets/images/cards.png" id="2_6rnap"]
 [ext_resource type="FontFile" uid="uid://c3834wtw0i483" path="res://Spicy Sale.ttf" id="3_gdbsr"]
 
-[node name="Deck" type="Node2D"]
+[node name="Deck" type="Node2D" groups=["UI"]]
 z_index = 5
 script = ExtResource("1_sdhao")
 

@@ -10,6 +10,8 @@ extends Control
 var base_rotation := 0.0
 var time := 0.0
 
+var show_pos = Global.UI_POSITIONS.chip_bottom.show_pos
+var hide_pos = Global.UI_POSITIONS.chip_bottom.hide_pos
 
 func _ready() -> void:
 	update_child_order()

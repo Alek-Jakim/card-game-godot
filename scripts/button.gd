@@ -1,6 +1,12 @@
 extends TextureButton
 
 
+
+var show_pos = Global.UI_POSITIONS.draw_button.show_pos
+var hide_pos = Global.UI_POSITIONS.draw_button.hide_pos
+
+
+
 const DEFAULT_SCALE = Vector2(0.175, 0.175)
 const HOVER_SCALE = Vector2(0.185, 0.185)
 
@@ -32,6 +38,15 @@ func _ready() -> void:
 		label.text = button_text
 	else:
 		label.text = DEFAULT_BTN_TEXT
+		
+	if name == "DrawButton":
+		show_pos = Global.UI_POSITIONS.draw_button.show_pos
+		hide_pos = Global.UI_POSITIONS.draw_button.hide_pos
+	else:
+		show_pos = Global.UI_POSITIONS.bet_button.show_pos
+		hide_pos = Global.UI_POSITIONS.bet_button.hide_pos
+
+	
 		
 func _process(delta: float) -> void:
 		

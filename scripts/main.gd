@@ -4,6 +4,8 @@ extends Node2D
 @onready var deck_scene = preload("res://scenes/deck.tscn")
 
 @onready var draw_card_sound = $DrawCardSound
+@onready var pop_sound = $PopSound
+@onready var whoosh_sound = $WhooshSound
 @onready var money_sound = $MoneySound
 @onready var background_music = $BackgroundMusic
 @onready var card_in_deck_sound = $CardInDeckSound
@@ -12,9 +14,35 @@ extends Node2D
 @onready var game_over_modal = $GameOverModal
 @onready var chip_bottom_left = $ChipBottomLeft
 @onready var chip_middle = $ChipMiddle
-
+@onready var shop_icon = $ShopIcon
 
 @onready var shop = $Shop
+var is_shop_open = false
+
+@onready var bg := $Background/ColorRect
+
+var colors = [
+	Color("4ca8cf"),
+	Color("276b88ff"),
+	Color("144255ff"),
+]
+
+var index := 0
+
+
+func animate_color():
+	var next = (index + 1) % colors.size()
+	var tween = create_tween()
+	tween.tween_property(bg, "color", colors[next], 3.0)\
+		 .set_trans(Tween.TRANS_SINE)\
+		 .set_ease(Tween.EASE_IN_OUT)
+	tween.finished.connect(func():
+		index = next
+		animate_color()
+	)
+
+
+
 
 #----Player----
 var player_deck
@@ -41,7 +69,8 @@ var war_streak = 0
 
 
 func _ready() -> void:	
-	
+	animate_color()
+
 	shop.position = (get_viewport_rect().size / 2) - shop.size / 2
 	game_over_modal.position = (get_viewport_rect().size / 2) - game_over_modal.size / 2
 	
@@ -57,10 +86,18 @@ func _ready() -> void:
 	
 	
 func _process(_delta: float) -> void:
-	if chips_betted == 0:
+	if chips_betted == 0 or is_shop_open:
 		chip_middle.hide()
 	else:
 		chip_middle.show()
+		
+	if is_drawing:
+		shop_icon.hide()
+	else:
+		shop_icon.show()
+
+	#print(get_tree().get_nodes_in_group("UI"))
+
 
 # Betting
 func get_multiplier(is_war_mode: bool, war_streak_amount: int):
@@ -271,8 +308,6 @@ func add_card_to_deck(value, suit, cost):
 	lose_money(cost)
 	player_deck.update_label()
 	
-		
-	
 
 
 			
@@ -343,6 +378,29 @@ func place_cards(cards: Array[Card]):
 		add_child(card)
 
 
+
+
+func hide_ui_elements():
+	for ui_element in get_tree().get_nodes_in_group("UI"):
+		Global.move_ui_element(ui_element, ui_element.hide_pos)
+		await get_tree().create_timer(0.2).timeout
+		whoosh_sound.play()
+
+	await get_tree().create_timer(0.5).timeout
+	shop.show()
+	is_shop_open = true
+
+func show_ui_elements():
+	for ui_element in get_tree().get_nodes_in_group("UI"):
+		Global.move_ui_element(ui_element, ui_element.show_pos)
+		await get_tree().create_timer(0.15).timeout
+		pop_sound.play()
+
+	await get_tree().create_timer(0.5).timeout
+	shop.hide()
+	is_shop_open = false
+
+
 # Signal Events
 func _on_cards_drawn() -> void:
 	await determine_draw_winner()
@@ -378,10 +436,6 @@ func _on_bet_button_pressed() -> void:
 
 func _on_draw_button_pressed() -> void:
 	draw_cards()
-
-
-
-
 
 
 # Button hover effects

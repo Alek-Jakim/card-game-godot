@@ -5,6 +5,9 @@ extends Sprite2D
 @onready var shop_texture = preload("res://assets/images/shop_icon.png")
 @onready var shop_outline_texture = preload("res://assets/images/shop_icon_outline.png")
 
+var show_pos = Global.UI_POSITIONS.shop_icon.show_pos
+var hide_pos = Global.UI_POSITIONS.shop_icon.hide_pos
+
 const DEFAULT_SCALE = Vector2(0.5, 0.5)
 var is_hovered = false
 
@@ -49,9 +52,6 @@ func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed and is_hovered:
 			scale = Vector2(0.45, 0.45)
-			
-			var shop = get_parent().shop
-			if shop.hidden:
-				shop.show()
+			await get_parent().hide_ui_elements()
 		else:
 			scale = DEFAULT_SCALE

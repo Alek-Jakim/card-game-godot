@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=3 uid="uid://0pugfi1783ic"]
+[gd_scene load_steps=7 format=3 uid="uid://0pugfi1783ic"]
 
 [ext_resource type="Script" uid="uid://bk47vkew73ox8" path="res://scripts/shop_card.gd" id="1_1osqc"]
 [ext_resource type="Texture2D" uid="uid://bxeqppcbquggm" path="res://assets/images/cards.png" id="1_pce6i"]
 [ext_resource type="Texture2D" uid="uid://c3yt3a74jyd" path="res://assets/images/chips.png" id="2_y3h8k"]
+[ext_resource type="FontFile" uid="uid://c3834wtw0i483" path="res://Spicy Sale.ttf" id="3_pbmlu"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1osqc"]
 atlas = ExtResource("1_pce6i")
@@ -22,34 +23,39 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_1osqc")
 
-[node name="Container" type="VBoxContainer" parent="."]
+[node name="MarginContainer" type="MarginContainer" parent="."]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+theme_override_constants/margin_top = 10
+
+[node name="Container" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
 alignment = 1
 
-[node name="CardTexture" type="TextureButton" parent="Container"]
+[node name="CardTexture" type="TextureButton" parent="MarginContainer/Container"]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_default_cursor_shape = 2
 texture_normal = SubResource("AtlasTexture_1osqc")
 stretch_mode = 3
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Container"]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/Container"]
 layout_mode = 2
 theme_override_constants/separation = 1
 alignment = 1
 
-[node name="CostLabel" type="Label" parent="Container/HBoxContainer"]
+[node name="CostLabel" type="Label" parent="MarginContainer/Container/HBoxContainer"]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_pbmlu")
 theme_override_font_sizes/font_size = 8
 text = "5"
 
-[node name="Chip" type="TextureRect" parent="Container/HBoxContainer"]
+[node name="Chip" type="TextureRect" parent="MarginContainer/Container/HBoxContainer"]
 layout_mode = 2
 texture = SubResource("AtlasTexture_pbmlu")
 expand_mode = 2
 
-[connection signal="mouse_entered" from="Container/CardTexture" to="." method="_on_card_texture_mouse_entered"]
-[connection signal="mouse_exited" from="Container/CardTexture" to="." method="_on_card_texture_mouse_exited"]
-[connection signal="pressed" from="Container/CardTexture" to="." method="_on_card_texture_pressed"]
+[connection signal="mouse_entered" from="MarginContainer/Container/CardTexture" to="." method="_on_card_texture_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/Container/CardTexture" to="." method="_on_card_texture_mouse_exited"]
+[connection signal="pressed" from="MarginContainer/Container/CardTexture" to="." method="_on_card_texture_pressed"]

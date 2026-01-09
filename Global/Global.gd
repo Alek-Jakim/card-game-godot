@@ -5,14 +5,18 @@ extends Node
 enum GameState {Playing, GameOver}
 var game_state = GameState.Playing
 
-#const PINK_COLOR = Color.from_rgba8(255, 99, 149)
-const POP_PINK: Color = Color(1.0, 0.388, 0.584, 1.0)
-
 func set_game_state(state: GameState):
 	game_state = state
 	
 func is_game_over() -> bool:
 	return game_state == GameState.GameOver
+	
+	
+	
+	
+
+
+
 
 const CARD_WIDTH = 25
 const CARD_HEIGHT = 36
@@ -75,6 +79,34 @@ var deck_positions = {
 }
 
 
+const UI_POSITIONS = {
+	draw_button = {
+		show_pos = Vector2(98.0, 150),
+		hide_pos = Vector2(98.0, 250)
+	},
+	bet_button = {
+		show_pos = Vector2(150.0, 150),
+		hide_pos = Vector2(150.0, 250)
+	},
+	shop_icon = {
+		show_pos = Vector2(231, 157),
+		hide_pos = Vector2(231, 257)
+	},
+	black_deck = {
+		show_pos = Vector2(25, 35),
+		hide_pos = Vector2(-75, 35)
+	},
+	pink_deck = {
+		show_pos = Vector2(295, 145),
+		hide_pos = Vector2(395, 145)
+	},
+	chip_bottom = {
+		show_pos = Vector2(25, 150),
+		hide_pos = Vector2(25, 250)
+	}
+}
+
+
 
 
 # For Atlas Textures
@@ -115,3 +147,10 @@ func determine_card_region_y(card_suit: String):
 			region_y = 108
 	
 	return region_y
+
+
+func move_ui_element(target, target_position: Vector2, duration := 0.3):
+	var tween := create_tween()
+	tween.tween_property(target, "position", target_position, duration)\
+		.set_trans(Tween.TRANS_SINE)\
+		.set_ease(Tween.EASE_OUT)

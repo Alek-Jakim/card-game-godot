@@ -1,10 +1,9 @@
 extends Control
 
-@onready var x_icon = $Panel/XIcon
-@onready var card_container = $Panel/VBoxContainer/HBoxContainer
+@onready var card_container = $VBoxContainer/HBoxContainer
 @onready var shop_card_scene = preload("res://scenes/shop_card.tscn")
 @onready var buy_card_button = $VBoxContainer/BuyCardButton
-@onready var reroll_button = $Panel/HBoxContainer/RerollButton
+@onready var reroll_button = $HBoxContainer/RerollButton
 
 const AWARD_DECK_SIZE = 3
 var award_deck
@@ -18,6 +17,8 @@ func render_award_cards():
 		var new_card := shop_card_scene.instantiate()
 		var card_chunk := card.split(".")
 		
+		new_card.custom_minimum_size = Vector2(40, 50)
+		
 		new_card.initialize_card(card_chunk[0], card_chunk[1])
 		
 		card_container.add_child(new_card)
@@ -30,6 +31,7 @@ func _ready() -> void:
 
 
 func _on_close_button_pressed() -> void:
+	get_parent().show_ui_elements()
 	hide()
 
 

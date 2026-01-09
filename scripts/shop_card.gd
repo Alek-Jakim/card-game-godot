@@ -1,7 +1,7 @@
 extends Control
 
-@onready var card: TextureButton = $Container/CardTexture
-@onready var card_cost_label = $Container/HBoxContainer/CostLabel
+@onready var card: TextureButton = $MarginContainer/Container/CardTexture
+@onready var card_cost_label = $MarginContainer/Container/HBoxContainer/CostLabel
 
 var is_hovered = false
 
@@ -13,6 +13,10 @@ var cost_multiplier = round(randf_range(1.8, 2.5))
 
 var main
 
+
+var base_rotation := 0.0
+var time := 0.0
+
 func _ready() -> void:
 	add_to_group("shop_card")
 	
@@ -22,6 +26,9 @@ func _ready() -> void:
 	
 	main = get_parent()
 	
+	
+func _process(delta: float) -> void:
+	wobble_effect(delta)
 		
 func assign_card_texture(outline: bool = false):
 	var atlas =  AtlasTexture.new()
@@ -63,3 +70,13 @@ func _on_card_texture_pressed() -> void:
 	main_scene.add_card_to_deck(value, suit, cost)
 	
 	queue_free()
+
+
+func wobble_effect(delta: float):
+	time += delta
+
+	var rot = sin(time * 3.0) * 0.03
+	var scale_pulse = 1.0 + sin(time * 1.5) * 0.01
+
+	rotation = rot
+	scale = Vector2.ONE * scale_pulse

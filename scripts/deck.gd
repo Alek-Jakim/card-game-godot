@@ -6,6 +6,9 @@ extends Node2D
 
 @onready var deck_label = $Label
 
+var show_pos
+var hide_pos
+
 var sprites
 
 
@@ -27,7 +30,10 @@ func _ready() -> void:
 		sprite.region_rect = Rect2(region_x, region_y, Global.CARD_WIDTH, Global.CARD_HEIGHT)
 		
 	deck_label.text = str(len(deck))
-		
+	
+	show_pos = Global.UI_POSITIONS.black_deck.show_pos if deck_color == Global.DeckColor.Black else  Global.UI_POSITIONS.pink_deck.show_pos
+	hide_pos = Global.UI_POSITIONS.black_deck.hide_pos if deck_color == Global.DeckColor.Black else Global.UI_POSITIONS.pink_deck.hide_pos
+			
 func _process(delta: float) -> void:
 	wobble_effect(delta)
 	
