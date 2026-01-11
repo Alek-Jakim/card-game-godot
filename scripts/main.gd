@@ -24,6 +24,7 @@ extends Node2D
 
 # Effects
 @onready var background_color_cycler = $Effects/BackgroundColorCycler
+@onready var transition = $Transition
 
 @onready var economy: GameEconomy = $GameEconomy
 
@@ -32,7 +33,6 @@ signal cards_drawn
 var is_shop_open: bool = false: set = set_is_shop_open
 var index := 0
 
-#----Player----
 var player_deck
 var current_player_card: Card
 
@@ -52,6 +52,10 @@ var war_streak = 0
 
 
 func _ready() -> void:
+	
+	transition.color_rect.modulate.a = 1.0  # Start black/opaque
+	transition.animation_player.play("fade_in")
+	
 	# Signal Connections
 	economy.chips_changed.connect(_on_chips_changed)
 	economy.bet_changed.connect(_on_bet_changed)

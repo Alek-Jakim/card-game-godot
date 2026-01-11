@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://cjmqvg2dixslm"]
+[gd_scene load_steps=22 format=3 uid="uid://cjmqvg2dixslm"]
 
 [ext_resource type="Script" uid="uid://coc135b4agwom" path="res://scripts/main.gd" id="1_0xm2m"]
 [ext_resource type="AudioStream" uid="uid://c20alea5p46hy" path="res://assets/sounds/draw_card_sound.mp3" id="3_jyhfs"]
@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://dtwttojuxbkuh" path="res://scenes/effects/wobble_effect.tscn" id="15_jbj1t"]
 [ext_resource type="Shader" uid="uid://cr17ydg86bdff" path="res://shaders/bet_button.gdshader" id="15_jkv2x"]
 [ext_resource type="PackedScene" uid="uid://cebtasrgftahe" path="res://scenes/game_economy.tscn" id="18_dp3eg"]
+[ext_resource type="PackedScene" uid="uid://cmdo8f3bqlkm7" path="res://scenes/effects/transition.tscn" id="19_0ld40"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jkv2x"]
 shader = ExtResource("13_a8y0u")
@@ -154,6 +155,8 @@ button_text = "Bet (5)"
 
 [node name="WobbleEffect" parent="BetButton" instance=ExtResource("15_jbj1t")]
 element_scale = Vector2(0.175, 0.175)
+
+[node name="Transition" parent="." instance=ExtResource("19_0ld40")]
 
 [connection signal="cards_drawn" from="." to="." method="_on_cards_drawn"]
 [connection signal="restart_requested" from="GameOverModal" to="." method="_on_game_over_modal_restart_requested"]
