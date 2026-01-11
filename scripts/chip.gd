@@ -10,14 +10,16 @@ var show_pos = Global.UI_POSITIONS.chip_bottom.show_pos
 var hide_pos = Global.UI_POSITIONS.chip_bottom.hide_pos
 
 func _ready() -> void:
-	update_child_order()
-	update_label()
-
-func update_label():
+	
 	if label_first:
-		chip_label.text = str(get_parent().get_chips_betted())
+		chip_label.text = str(0)
 	else:
-		chip_label.text = str(get_parent().get_player_chips())
+		chip_label.text = str(Global.PLAYER_STARTING_CHIPS)
+	
+	update_child_order()
+
+func set_value(value: int):
+	chip_label.text = str(value)
 
 func update_child_order() -> void:
 	if label_first:

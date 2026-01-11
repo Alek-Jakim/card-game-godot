@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://cjmqvg2dixslm"]
+[gd_scene load_steps=21 format=3 uid="uid://cjmqvg2dixslm"]
 
 [ext_resource type="Script" uid="uid://coc135b4agwom" path="res://scripts/main.gd" id="1_0xm2m"]
 [ext_resource type="AudioStream" uid="uid://c20alea5p46hy" path="res://assets/sounds/draw_card_sound.mp3" id="3_jyhfs"]
@@ -17,6 +17,7 @@
 [ext_resource type="Shader" uid="uid://bksgnmr553075" path="res://shaders/button.gdshader" id="13_a8y0u"]
 [ext_resource type="PackedScene" uid="uid://dtwttojuxbkuh" path="res://scenes/effects/wobble_effect.tscn" id="15_jbj1t"]
 [ext_resource type="Shader" uid="uid://cr17ydg86bdff" path="res://shaders/bet_button.gdshader" id="15_jkv2x"]
+[ext_resource type="PackedScene" uid="uid://cebtasrgftahe" path="res://scenes/game_economy.tscn" id="18_dp3eg"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jkv2x"]
 shader = ExtResource("13_a8y0u")
@@ -30,6 +31,8 @@ shader_parameter/glow_color = Color(1, 1, 1, 1)
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_0xm2m")
+
+[node name="GameEconomy" parent="." instance=ExtResource("18_dp3eg")]
 
 [node name="Background" type="Control" parent="."]
 custom_minimum_size = Vector2(320, 180)

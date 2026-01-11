@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://cebtasrgftahe"]
+
+[ext_resource type="Script" uid="uid://doj6pfsmg4vno" path="res://scripts/game_economy.gd" id="1_filor"]
+
+[node name="GameEconomy" type="Node"]
+script = ExtResource("1_filor")

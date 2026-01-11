@@ -63,8 +63,9 @@ func _on_card_texture_mouse_exited() -> void:
 
 func _on_card_texture_pressed() -> void:
 	var main_scene = get_tree().root.get_node("Main")
+	var economy = main_scene.economy
 	
-	if not main_scene.has_enough_money(main_scene.get_player_chips(), cost):
+	if not economy.can_afford(cost):
 		return
 		
 	main_scene.add_card_to_deck(value, suit, cost)
