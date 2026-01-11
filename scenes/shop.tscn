@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://cwg1uhcxd8ijk"]
 
 [ext_resource type="Script" uid="uid://bom7e1k6or3b6" path="res://scripts/shop.gd" id="1_xfvoa"]
-[ext_resource type="FontFile" uid="uid://c3834wtw0i483" path="res://Spicy Sale.ttf" id="2_xfvoa"]
+[ext_resource type="FontFile" uid="uid://c3834wtw0i483" path="res://fonts/Spicy Sale.ttf" id="2_xfvoa"]
 [ext_resource type="PackedScene" uid="uid://bdnofaqy8vjx7" path="res://scenes/button.tscn" id="3_1l46r"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1l46r"]

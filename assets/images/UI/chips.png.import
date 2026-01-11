@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c3yt3a74jyd"
-path="res://.godot/imported/chips.png-c892fb2a637093d6ca3d4b5f8e310150.ctex"
+path="res://.godot/imported/chips.png-b3a12219160fa2be6481bfa539fcb5fe.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/chips.png"
-dest_files=["res://.godot/imported/chips.png-c892fb2a637093d6ca3d4b5f8e310150.ctex"]
+source_file="res://assets/images/UI/chips.png"
+dest_files=["res://.godot/imported/chips.png-b3a12219160fa2be6481bfa539fcb5fe.ctex"]
 
 [params]
 

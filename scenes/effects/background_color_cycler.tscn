@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://b3ekha7j56qpp"]
+
+[ext_resource type="Script" uid="uid://dt1e6u5smf4gq" path="res://scripts/effects/background_color_cycler.gd" id="1_lcyyh"]
+
+[node name="BackgroundColorCycler" type="Node"]
+script = ExtResource("1_lcyyh")

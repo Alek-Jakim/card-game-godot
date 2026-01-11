@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://etuw5fc1nsk7"]
+
+[ext_resource type="Script" uid="uid://ffejv3h1sqff" path="res://scripts/effects/pop_effect.gd" id="1_5d5uu"]
+
+[node name="PopEffect" type="Node"]
+script = ExtResource("1_5d5uu")

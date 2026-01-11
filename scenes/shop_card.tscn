@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bk47vkew73ox8" path="res://scripts/shop_card.gd" id="1_1osqc"]
 [ext_resource type="Texture2D" uid="uid://bxeqppcbquggm" path="res://assets/images/cards.png" id="1_pce6i"]
-[ext_resource type="Texture2D" uid="uid://c3yt3a74jyd" path="res://assets/images/chips.png" id="2_y3h8k"]
-[ext_resource type="FontFile" uid="uid://c3834wtw0i483" path="res://Spicy Sale.ttf" id="3_pbmlu"]
+[ext_resource type="Texture2D" uid="uid://c3yt3a74jyd" path="res://assets/images/UI/chips.png" id="2_y3h8k"]
+[ext_resource type="FontFile" uid="uid://c3834wtw0i483" path="res://fonts/Spicy Sale.ttf" id="3_pbmlu"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1osqc"]
 atlas = ExtResource("1_pce6i")

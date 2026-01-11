@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://cyqa5cnxs5bf2"]
+[gd_scene load_steps=4 format=3 uid="uid://cyqa5cnxs5bf2"]
 
 [ext_resource type="Script" uid="uid://c5d7iv08g5wt" path="res://scripts/card.gd" id="1_6u4wf"]
 [ext_resource type="Texture2D" uid="uid://bxeqppcbquggm" path="res://assets/images/cards.png" id="2_ktuci"]
+[ext_resource type="PackedScene" uid="uid://etuw5fc1nsk7" path="res://scenes/effects/pop_effect.tscn" id="3_ktuci"]
 
 [node name="Card" type="Node2D" groups=["card"]]
 script = ExtResource("1_6u4wf")
@@ -10,3 +11,5 @@ script = ExtResource("1_6u4wf")
 texture = ExtResource("2_ktuci")
 region_enabled = true
 region_rect = Rect2(350, 108, 25, 36)
+
+[node name="PopEffect" parent="." instance=ExtResource("3_ktuci")]

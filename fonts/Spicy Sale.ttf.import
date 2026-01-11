@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://2k2am45lo485"
-path="res://.godot/imported/Atop.ttf-94d9d05afb6889a2fa22495b5c09d047.fontdata"
+uid="uid://c3834wtw0i483"
+path="res://.godot/imported/Spicy Sale.ttf-ee819a0bed5612a3374be779b5a07fb9.fontdata"
 
 [deps]
 
-source_file="res://Atop.ttf"
-dest_files=["res://.godot/imported/Atop.ttf-94d9d05afb6889a2fa22495b5c09d047.fontdata"]
+source_file="res://fonts/Spicy Sale.ttf"
+dest_files=["res://.godot/imported/Spicy Sale.ttf-ee819a0bed5612a3374be779b5a07fb9.fontdata"]
 
 [params]
 

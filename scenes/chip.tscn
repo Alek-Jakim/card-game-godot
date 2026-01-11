@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://s48e757nmoye"]
+[gd_scene load_steps=6 format=3 uid="uid://s48e757nmoye"]
 
-[ext_resource type="Texture2D" uid="uid://c3yt3a74jyd" path="res://assets/images/chips.png" id="1_qd6vh"]
+[ext_resource type="Texture2D" uid="uid://c3yt3a74jyd" path="res://assets/images/UI/chips.png" id="1_qd6vh"]
 [ext_resource type="Script" uid="uid://ddxwr87bjuudm" path="res://scripts/chip.gd" id="1_su0yu"]
-[ext_resource type="FontFile" uid="uid://c3834wtw0i483" path="res://Spicy Sale.ttf" id="2_sl27e"]
+[ext_resource type="FontFile" uid="uid://c3834wtw0i483" path="res://fonts/Spicy Sale.ttf" id="2_sl27e"]
+[ext_resource type="PackedScene" uid="uid://dtwttojuxbkuh" path="res://scenes/effects/wobble_effect.tscn" id="4_rw4pf"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qd6vh"]
 atlas = ExtResource("1_qd6vh")
@@ -40,3 +41,5 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 texture = SubResource("AtlasTexture_qd6vh")
+
+[node name="WobbleEffect" parent="." instance=ExtResource("4_rw4pf")]

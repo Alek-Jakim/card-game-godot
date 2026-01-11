@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dtwttojuxbkuh"]
+
+[ext_resource type="Script" uid="uid://bjdjtjp3tnpkd" path="res://scripts/effects/wobble_effect.gd" id="1_fjqk1"]
+
+[node name="WobbleEffect" type="Node"]
+script = ExtResource("1_fjqk1")

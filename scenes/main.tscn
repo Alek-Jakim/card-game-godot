@@ -1,7 +1,8 @@
-[gd_scene load_steps=14 format=3 uid="uid://cjmqvg2dixslm"]
+[gd_scene load_steps=20 format=3 uid="uid://cjmqvg2dixslm"]
 
 [ext_resource type="Script" uid="uid://coc135b4agwom" path="res://scripts/main.gd" id="1_0xm2m"]
 [ext_resource type="AudioStream" uid="uid://c20alea5p46hy" path="res://assets/sounds/draw_card_sound.mp3" id="3_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://b3ekha7j56qpp" path="res://scenes/effects/background_color_cycler.tscn" id="3_muem4"]
 [ext_resource type="AudioStream" uid="uid://bj0unjfaud7pk" path="res://assets/sounds/background_song_2.mp3" id="4_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://cgcjttahn2jdy" path="res://scenes/game_over_modal.tscn" id="5_tbgi4"]
 [ext_resource type="AudioStream" uid="uid://cmk28a1igcdjr" path="res://assets/sounds/money_sound.mp3" id="5_tipki"]
@@ -13,6 +14,19 @@
 [ext_resource type="PackedScene" uid="uid://cwg1uhcxd8ijk" path="res://scenes/shop.tscn" id="10_choun"]
 [ext_resource type="PackedScene" uid="uid://bdnofaqy8vjx7" path="res://scenes/button.tscn" id="11_ya4ey"]
 [ext_resource type="Script" uid="uid://2lqpq7dbux22" path="res://scripts/button.gd" id="12_eb6dy"]
+[ext_resource type="Shader" uid="uid://bksgnmr553075" path="res://shaders/button.gdshader" id="13_a8y0u"]
+[ext_resource type="PackedScene" uid="uid://dtwttojuxbkuh" path="res://scenes/effects/wobble_effect.tscn" id="15_jbj1t"]
+[ext_resource type="Shader" uid="uid://cr17ydg86bdff" path="res://shaders/bet_button.gdshader" id="15_jkv2x"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jkv2x"]
+shader = ExtResource("13_a8y0u")
+shader_parameter/glow_strength = 0.0
+shader_parameter/glow_color = Color(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jbj1t"]
+shader = ExtResource("15_jkv2x")
+shader_parameter/glow_strength = 0.0
+shader_parameter/glow_color = Color(1, 1, 1, 1)
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_0xm2m")
@@ -45,24 +59,33 @@ metadata/_edit_use_anchors_ = true
 position = Vector2(231, 157)
 scale = Vector2(0.4, 0.4)
 
-[node name="DrawCardSound" type="AudioStreamPlayer" parent="."]
+[node name="Effects" type="Node" parent="."]
+
+[node name="BackgroundColorCycler" parent="Effects" node_paths=PackedStringArray("target") instance=ExtResource("3_muem4")]
+game_colors = Array[Color]([Color(0.3372549, 0.69803923, 0.8509804, 1), Color(0.27450982, 0.6313726, 0.78039217, 1), Color(0.22745098, 0.56078434, 0.7019608, 1)])
+shop_colors = Array[Color]([Color(0.6901961, 0.03529412, 0.3882353, 1), Color(0.63529414, 0.02745098, 0.35686275, 1), Color(0.54509807, 0.019607844, 0.3019608, 1)])
+target = NodePath("../../Background/ColorRect")
+
+[node name="Sounds" type="Node" parent="."]
+
+[node name="DrawCardSound" type="AudioStreamPlayer" parent="Sounds"]
 stream = ExtResource("3_jyhfs")
 
-[node name="BackgroundMusic" type="AudioStreamPlayer" parent="."]
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="Sounds"]
 stream = ExtResource("4_jyhfs")
 volume_db = -5.284
 parameters/looping = true
 
-[node name="MoneySound" type="AudioStreamPlayer" parent="."]
+[node name="MoneySound" type="AudioStreamPlayer" parent="Sounds"]
 stream = ExtResource("5_tipki")
 
-[node name="CardInDeckSound" type="AudioStreamPlayer" parent="."]
+[node name="CardInDeckSound" type="AudioStreamPlayer" parent="Sounds"]
 stream = ExtResource("6_85g3d")
 
-[node name="WhooshSound" type="AudioStreamPlayer" parent="."]
+[node name="WhooshSound" type="AudioStreamPlayer" parent="Sounds"]
 stream = ExtResource("7_eb6dy")
 
-[node name="PopSound" type="AudioStreamPlayer" parent="."]
+[node name="PopSound" type="AudioStreamPlayer" parent="Sounds"]
 stream = ExtResource("8_trceg")
 
 [node name="GameOverModal" parent="." instance=ExtResource("5_tbgi4")]
@@ -106,6 +129,7 @@ offset_right = 220.0
 offset_bottom = 105.0
 
 [node name="DrawButton" parent="." groups=["UI"] instance=ExtResource("11_ya4ey")]
+material = SubResource("ShaderMaterial_jkv2x")
 offset_left = 98.0
 offset_top = 150.0
 offset_right = 354.0
@@ -113,13 +137,20 @@ offset_bottom = 290.0
 size_flags_horizontal = 0
 script = ExtResource("12_eb6dy")
 
+[node name="WobbleEffect" parent="DrawButton" instance=ExtResource("15_jbj1t")]
+element_scale = Vector2(0.175, 0.175)
+
 [node name="BetButton" parent="." groups=["UI"] instance=ExtResource("11_ya4ey")]
+material = SubResource("ShaderMaterial_jbj1t")
 offset_left = 150.0
 offset_top = 150.0
 offset_right = 406.0
 offset_bottom = 290.0
 script = ExtResource("12_eb6dy")
 button_text = "Bet (5)"
+
+[node name="WobbleEffect" parent="BetButton" instance=ExtResource("15_jbj1t")]
+element_scale = Vector2(0.175, 0.175)
 
 [connection signal="cards_drawn" from="." to="." method="_on_cards_drawn"]
 [connection signal="restart_requested" from="GameOverModal" to="." method="_on_game_over_modal_restart_requested"]

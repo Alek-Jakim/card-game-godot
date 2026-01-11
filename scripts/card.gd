@@ -5,6 +5,8 @@ var value
 var suit
 
 @onready var sprite = $Sprite2D
+@onready var pop_effect = $PopEffect
+
 
 var hover_offset := 6.0
 var hover_speed := 1.6
@@ -15,7 +17,6 @@ var deck_color
 var is_revealed = true
 
 func _ready() -> void:
-	
 	sprite.region_enabled = true
 	var region_x = Global.determine_card_region_x(value) if is_revealed else 350
 	var region_y = Global.determine_card_region_y(suit) if is_revealed else (72 if deck_color == Global.DeckColor.Black else 108)
@@ -42,24 +43,3 @@ func move_to(target_position: Vector2, duration := 0.4, destroy = false):
 		await get_tree().create_timer(0.4).timeout
 
 		queue_free()
-		
-func pop(scale_amount := 1.15, duration := 0.12):
-	var tween := create_tween()
-	tween.set_parallel(false)
-
-	# Scale up fast
-	tween.tween_property(
-		self,
-		"scale",
-		Vector2.ONE * scale_amount,
-		duration
-	).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-
-	# Return to normal
-	tween.tween_property(
-		self,
-		"scale",
-		Vector2.ONE,
-		duration
-	).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
-	

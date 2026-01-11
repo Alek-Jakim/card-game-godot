@@ -1,13 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://bdnofaqy8vjx7"]
+[gd_scene load_steps=4 format=3 uid="uid://bdnofaqy8vjx7"]
 
-[ext_resource type="Texture2D" uid="uid://ccawqkkwbsmmr" path="res://assets/images/button_purple.png" id="1_mi6dp"]
-[ext_resource type="Texture2D" uid="uid://dgfbapfad2kho" path="res://assets/images/button_grey.png" id="2_rhj8v"]
-[ext_resource type="FontFile" uid="uid://c3834wtw0i483" path="res://Spicy Sale.ttf" id="3_3q610"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_i7y4x"]
+[ext_resource type="Texture2D" uid="uid://ccawqkkwbsmmr" path="res://assets/images/UI/button_purple.png" id="1_mi6dp"]
+[ext_resource type="Texture2D" uid="uid://dgfbapfad2kho" path="res://assets/images/UI/button_grey.png" id="2_rhj8v"]
+[ext_resource type="FontFile" uid="uid://c3834wtw0i483" path="res://fonts/Spicy Sale.ttf" id="3_3q610"]
 
 [node name="Button" type="TextureButton"]
-material = SubResource("ShaderMaterial_i7y4x")
 offset_right = 40.0
 offset_bottom = 40.0
 scale = Vector2(0.175, 0.175)

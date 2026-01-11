@@ -31,6 +31,7 @@ window/stretch/mode="canvas_items"
 folder_colors={
 "res://Global/": "orange",
 "res://assets/": "green",
+"res://fonts/": "gray",
 "res://scenes/": "red",
 "res://scripts/": "purple"
 }

@@ -2,7 +2,6 @@ extends Control
 
 @onready var card_container = $VBoxContainer/HBoxContainer
 @onready var shop_card_scene = preload("res://scenes/shop_card.tscn")
-@onready var buy_card_button = $VBoxContainer/BuyCardButton
 @onready var reroll_button = $HBoxContainer/RerollButton
 
 const AWARD_DECK_SIZE = 3
