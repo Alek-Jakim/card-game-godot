@@ -1,3 +1,4 @@
+class_name Chip
 extends Control
 
 @onready var hbox: HBoxContainer = $HBoxContainer

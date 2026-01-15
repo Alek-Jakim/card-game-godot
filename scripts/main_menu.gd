@@ -1,8 +1,8 @@
 extends Control
 
-@onready var start_button = $Panel/VBoxContainer/StartBtnContainer/StartButton
-@onready var rules_button = $Panel/VBoxContainer/RulesBtnContainer/RulesButton
-@onready var quit_button = $Panel/VBoxContainer/QuitBtnContainer/QuitButton
+@onready var start_button: TextureButton = $Panel/VBoxContainer/StartBtnContainer/StartButton
+@onready var rules_button: TextureButton = $Panel/VBoxContainer/RulesBtnContainer/RulesButton
+@onready var quit_button: TextureButton = $Panel/VBoxContainer/QuitBtnContainer/QuitButton
 
 @onready var transition = $Transition
 

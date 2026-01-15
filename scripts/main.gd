@@ -1,26 +1,26 @@
 extends Node2D
 
 # Preloaded Scenes
-@onready var card_scene = preload("res://scenes/card.tscn")
-@onready var deck_scene = preload("res://scenes/deck.tscn")
+@onready var card_scene: PackedScene = preload("res://scenes/card.tscn")
+@onready var deck_scene: PackedScene = preload("res://scenes/deck.tscn")
 
 
 # Sounds
-@onready var draw_card_sound = $Sounds/DrawCardSound
-@onready var background_music = $Sounds/BackgroundMusic
-@onready var money_sound = $Sounds/MoneySound
-@onready var card_in_deck_sound = $Sounds/CardInDeckSound
-@onready var whoosh_sound = $Sounds/WhooshSound
-@onready var pop_sound = $Sounds/PopSound
+@onready var draw_card_sound: AudioStreamPlayer = $Sounds/DrawCardSound
+@onready var background_music: AudioStreamPlayer = $Sounds/BackgroundMusic
+@onready var money_sound: AudioStreamPlayer = $Sounds/MoneySound
+@onready var card_in_deck_sound: AudioStreamPlayer = $Sounds/CardInDeckSound
+@onready var whoosh_sound: AudioStreamPlayer = $Sounds/WhooshSound
+@onready var pop_sound: AudioStreamPlayer = $Sounds/PopSound
 
 # Elements
-@onready var draw_button = $DrawButton
-@onready var bet_button = $BetButton
-@onready var game_over_modal = $GameOverModal
-@onready var chip_bottom_left = $ChipBottomLeft
-@onready var chip_middle = $ChipMiddle
-@onready var shop_icon = $ShopIcon
-@onready var shop = $Shop
+@onready var draw_button: TextureButton = $DrawButton
+@onready var bet_button: TextureButton = $BetButton
+@onready var game_over_modal: Control = $GameOverModal
+@onready var chip_bottom_left: Chip = $ChipBottomLeft
+@onready var chip_middle: Chip = $ChipMiddle
+@onready var shop_icon: Sprite2D = $ShopIcon
+@onready var shop: Shop = $Shop
 
 # Effects
 @onready var background_color_cycler = $Effects/BackgroundColorCycler

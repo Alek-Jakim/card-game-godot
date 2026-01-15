@@ -10,22 +10,16 @@ func set_game_state(state: GameState):
 	
 func is_game_over() -> bool:
 	return game_state == GameState.GameOver
-	
-	
-	
-	
 
 
+const CARD_WIDTH := 25
+const CARD_HEIGHT := 36
 
-
-const CARD_WIDTH = 25
-const CARD_HEIGHT = 36
-
-const VALUES = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A']
-const SUITS = ['S', 'H', 'C', 'D']
-const INITIAL_DECK_SIZE = 10
-const PLAYER_STARTING_CHIPS = 20
-const CARD_VALUES = {
+const VALUES: Array[String] = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A']
+const SUITS: Array[String] = ['S', 'H', 'C', 'D']
+const INITIAL_DECK_SIZE := 10
+const PLAYER_STARTING_CHIPS := 20
+const CARD_VALUES: Dictionary[String, int] = {
 	"2": 2,
 	"3": 3,
 	"4": 4,
@@ -45,8 +39,8 @@ const CARD_VALUES = {
 func combine_val_and_suit(val: String, suit: String):
 	return val + "." + suit
 
-func generate_deck(deck_size = 52):
-	var deck = []
+func generate_deck(deck_size: int = 52):
+	var deck: Array[String] = []
 	
 	for val in VALUES:
 		for suit in SUITS:

@@ -11,10 +11,10 @@ var suit
 var hover_offset := 6.0
 var hover_speed := 1.6
 var base_position := Vector2.ZERO
-var is_in_position = false
+var is_in_position := false
 
-var deck_color
-var is_revealed = true
+var deck_color: Global.DeckColor
+var is_revealed := true
 
 func _ready() -> void:
 	sprite.region_enabled = true

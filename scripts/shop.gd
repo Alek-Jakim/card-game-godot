@@ -1,16 +1,17 @@
+class_name Shop
 extends Control
 
-@onready var card_container = $VBoxContainer/HBoxContainer
-@onready var shop_card_scene = preload("res://scenes/shop_card.tscn")
-@onready var reroll_button = $HBoxContainer/RerollButton
+@onready var card_container := $VBoxContainer/HBoxContainer
+@onready var shop_card_scene: PackedScene = preload("res://scenes/shop_card.tscn")
+@onready var reroll_button: Button = $HBoxContainer/RerollButton
 
-const AWARD_DECK_SIZE = 3
-var award_deck
+const AWARD_DECK_SIZE := 3
+var award_deck: Array[String]
 
 const REROLL_COST = 5
 
 func render_award_cards():
-	award_deck = Global.generate_deck(AWARD_DECK_SIZE)
+	award_deck= Global.generate_deck(AWARD_DECK_SIZE)
 
 	for card: String in award_deck:
 		var new_card := shop_card_scene.instantiate()
@@ -35,15 +36,17 @@ func _on_close_button_pressed() -> void:
 
 
 func _on_reroll_button_pressed() -> void:
-	var main_scene = get_parent()
+	var game_economy: GameEconomy = get_parent().get_node("GameEconomy")
 	
-	if not main_scene.has_enough_money(main_scene.get_player_chips(), REROLL_COST):
+	if not game_economy:
+		return
+		
+	if not game_economy.can_afford(REROLL_COST):
 		return
 	
+	game_economy.remove_chips(REROLL_COST)
 	reroll_button.disabled = true
-	
-	main_scene.lose_money(REROLL_COST)
-	
+		
 	for card in card_container.get_children():
 		card.queue_free()
 		
